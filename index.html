@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>TilkiGravi — Video Kaynakları &amp; Linkler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.08);
+      --blue: #2563EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.07) 0%, transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 40px 18px 64px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .profile {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .bio {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 440px;
+    }
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .soc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .soc-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--red);
+    }
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .video-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ep-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .ep-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .video-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .link-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .link-btn.primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .link-btn.primary:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .link-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      opacity: 0.75;
+      display: block;
+      margin-top: 2px;
+    }
+    .arrow {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="profile">
+      <img class="avatar" src="avatar.png" alt="TilkiGravi" />
+      <h1>@tilkigravi</h1>
+      <p class="bio">Google, Antigravity ve yapay zeka videolarında bahsedilen tüm araçlar, GitHub repoları ve açık kaynaklar burada.</p>
+      <div class="socials">
+        <a class="soc-pill" href="https://www.youtube.com/@TilkiGravi" target="_blank" rel="noopener">YouTube</a>
+        <a class="soc-pill" href="https://www.instagram.com/tilkigravi/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </header>
+
+    <div class="section-title">Videolardaki Kaynaklar</div>
+
+    <section id="video-list"></section>
+
+    <footer>TilkiGravi · Yalnızca doğrudan bağlantı ile erişilebilir</footer>
+  </main>
+
+  <script>
+    const VIDEOS = [
+      {
+        tag: "VİDEO #01",
+        date: "16.12.2026",
+        title: "Bizi Sürekli Hatırlayan Yapay Zeka Nasıl Yapılır? (İkinci Beyin)",
+        links: [
+          {
+            label: "Avenox GitHub (İkinci Beyin & Açık Kaynak Sistemler)",
+            sub: "github.com/avenoxai",
+            url: "https://github.com/avenoxai",
+            primary: true
+          },
+          {
+            label: "YouTube Videosunu İzle",
+            sub: "youtu.be/uEkpwKSFFGs",
+            url: "https://youtu.be/uEkpwKSFFGs",
+            primary: false
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("video-list");
+    VIDEOS.forEach((v) => {
+      const card = document.createElement("article");
+      card.className = "video-card";
+      card.innerHTML = `
+        <div class="video-head">
+          <span class="ep-tag">${v.tag}</span>
+          <span class="ep-date">${v.date}</span>
+        </div>
+        <h2 class="video-title">${v.title}</h2>
+        <div class="links-list">
+          ${v.links.map((l) => `
+            <a class="link-btn ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener">
+              <span>${l.label}<span class="link-sub">${l.sub}</span></span>
+              <span class="arrow">↗</span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+      root.appendChild(card);
+    });
+  </script>
+</body>
+</html>

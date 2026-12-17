@@ -177,6 +177,64 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+    .plan-box {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .plan-box.ultra {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .plan-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue);
+    }
+    .plan-box.ultra .plan-badge {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .plan-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+    .plan-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 800;
+    }
+    .plan-box.ultra .plan-list li::before {
+      color: #FACC15;
+    }
     footer {
       text-align: center;
       font-size: 0.78rem;
@@ -194,8 +252,89 @@
       <div class="socials">
         <a class="soc-pill" href="https://www.youtube.com/@TilkiGravi" target="_blank" rel="noopener">YouTube</a>
         <a class="soc-pill" href="https://www.instagram.com/tilkigravi/" target="_blank" rel="noopener">Instagram</a>
+        <a class="soc-pill" href="#google-ai-ayricaliklari" style="border-color: var(--red); color: var(--red);">Google AI Ayrıcalıkları ↓</a>
       </div>
     </header>
+
+    <div class="section-title" id="google-ai-ayricaliklari">Google AI Ayrıcalıkları (Resmi Paket Rehberi)</div>
+
+    <section class="video-card">
+      <div class="video-head">
+        <span class="ep-tag">GOOGLE ONE AI</span>
+        <span class="ep-date">Pro &amp; Ultra</span>
+      </div>
+      <h2 class="video-title">Google AI Pro ve Ultra Üyeliğindeki Tüm Yan Özellikler</h2>
+      <div class="plan-grid">
+        <div class="plan-box">
+          <span class="plan-badge">GOOGLE AI PRO</span>
+          <ul class="plan-list">
+            <li><strong>2 TB</strong> Google One alanı (5 aile üyesiyle paylaşım)</li>
+            <li><strong>Google Colab:</strong> Güçlü bulut GPU önceliği</li>
+            <li><strong>Flow &amp; Whisk:</strong> Aylık AI video ve görsel kredileri</li>
+            <li><strong>NotebookLM &amp; Deep Research:</strong> Geniş sesli özet ve rapor limiti</li>
+            <li><strong>Workspace:</strong> Gmail, Docs, Sheets, Slides ve Vids içinde Gemini</li>
+            <li><strong>YouTube Premium Lite</strong> (seçili bölgelerde)</li>
+          </ul>
+        </div>
+        <div class="plan-box ultra">
+          <span class="plan-badge">GOOGLE AI ULTRA</span>
+          <ul class="plan-list">
+            <li><strong>20–30 TB</strong> dev Google One bulut alanı</li>
+            <li><strong>Antigravity &amp; AI Studio:</strong> 5x–20x yüksek kota</li>
+            <li><strong>Google Colab Ultra:</strong> Kesintisiz arka plan &amp; en güçlü GPU</li>
+            <li><strong>Flow &amp; Veo:</strong> En yüksek sinematik video kredi havuzu</li>
+            <li><strong>Project Mariner:</strong> Otonom tarayıcı asistanı erişimi</li>
+            <li><strong>Tam YouTube Premium Aile Planı</strong> (reklamsız + Music)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links-list">
+        <a class="link-btn primary" href="https://one.google.com/about/google-ai-plans/" target="_blank" rel="noopener">
+          <span>Google AI Pro &amp; Ultra Resmi Karşılaştırma<span class="link-sub">one.google.com/about/google-ai-plans</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://colab.research.google.com" target="_blank" rel="noopener">
+          <span>Google Colab (Bulut GPU · H100)<span class="link-sub">colab.research.google.com</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://one.google.com" target="_blank" rel="noopener">
+          <span>Google Drive &amp; Google One (2 TB – 30 TB)<span class="link-sub">one.google.com</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">
+          <span>Google Flow (AI Video Stüdyosu)<span class="link-sub">labs.google/fx/tools/flow</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://labs.google/fx/tools/whisk" target="_blank" rel="noopener">
+          <span>Google Whisk (Görsel Remix)<span class="link-sub">labs.google/fx/tools/whisk</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://labs.google/fx/tools/music-fx" target="_blank" rel="noopener">
+          <span>Google Music / MusicFX (Telifsiz Şarkı · Lyria)<span class="link-sub">labs.google/fx/tools/music-fx</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://gemini.google.com" target="_blank" rel="noopener">
+          <span>Deep Research (Gemini Otomatik Araştırma)<span class="link-sub">gemini.google.com</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">
+          <span>NotebookLM / Gemini Notebook (Sesli Özet)<span class="link-sub">notebooklm.google.com</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://jules.google.com" target="_blank" rel="noopener">
+          <span>Jules (Kod Asistanı)<span class="link-sub">jules.google.com</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://deepmind.google/technologies/project-mariner" target="_blank" rel="noopener">
+          <span>Project Mariner (Tarayıcı Ajanı)<span class="link-sub">deepmind.google/technologies/project-mariner</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-btn" href="https://aistudio.google.com" target="_blank" rel="noopener">
+          <span>Google AI Studio (Gemini 3.8 Seslendirme · Ücretsiz Hak)<span class="link-sub">aistudio.google.com</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
 
     <div class="section-title">Videolardaki Kaynaklar</div>
 
@@ -206,6 +345,25 @@
 
   <script>
     const VIDEOS = [
+      {
+        tag: "VİDEO #02",
+        date: "17.12.2026",
+        title: "Paranızın Hakkını Alamıyorsunuz! (Google AI Pro & Ultra Gizli Özellikler)",
+        links: [
+          {
+            label: "Google AI Ayrıcalıkları & Tüm Araç Linkleri",
+            sub: "Colab H100, Drive, Flow, Whisk, Music, NotebookLM, Mariner, Gemini 3.8",
+            url: "#google-ai-ayricaliklari",
+            primary: true
+          },
+          {
+            label: "YouTube Videosunu İzle",
+            sub: "youtu.be/glFTzqTUZnE",
+            url: "https://youtu.be/glFTzqTUZnE",
+            primary: false
+          }
+        ]
+      },
       {
         tag: "VİDEO #01",
         date: "16.12.2026",

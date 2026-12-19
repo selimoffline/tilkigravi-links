@@ -1640,7 +1640,7 @@
 
       <section class="stats-strip" aria-label="Kanal İstatistikleri">
         <div class="spot-card stat-tile">
-          <span class="stat-num accent" id="stat-videos">20</span>
+          <span class="stat-num accent" id="stat-videos">19</span>
           <span class="stat-lbl">Video Kaynağı</span>
         </div>
         <div class="spot-card stat-tile">
@@ -1665,7 +1665,7 @@
             </span>
             <input id="search-input" class="tg-input search-input" type="search" placeholder="Video, araç, komut veya #etiket ara..." autocomplete="off" />
           </div>
-          <div class="count-pill"><strong id="video-count">20</strong> video kaynağı</div>
+          <div class="count-pill"><strong id="video-count">19</strong> video kaynağı</div>
         </div>
         <div class="filter-row" id="filter-bar">
           <button class="pill-btn active" data-cat="all" type="button">Tümü</button>
@@ -1721,6 +1721,10 @@
           </div>
         </div>
 
+        <p style="font-size:0.78rem;color:var(--accent);background:var(--accent-soft);border:1px solid var(--border-strong);padding:9px 13px;border-radius:11px;font-weight:600;">
+          Güvenlik Notu: Komutları ve indirilen .bat dosyasını çalıştırmadan önce satır satır incelemeniz ve olası sistem değişikliklerine karşı Windows Sistem Geri Yükleme Noktası oluşturmanız önerilir; tüm uygulama sorumluluğu kullanıcıya aittir.
+        </p>
+
         <div id="cmd-vault-grid" class="cmd-vault-grid"></div>
       </section>
 
@@ -1738,6 +1742,9 @@
             <button type="button" class="pill-btn" data-wg-preset="none">Temizle</button>
           </div>
         </div>
+        <p style="font-size:0.78rem;color:var(--sky);background:var(--sky-soft);border:1px solid rgba(96,165,250,0.3);padding:9px 13px;border-radius:11px;font-weight:600;">
+          Güvenlik Notu: Tüm paketler resmi Microsoft Winget kimliklerini kullanır; kurulum öncesi komutları inceleyin ve Sistem Geri Yükleme Noktası oluşturun.
+        </p>
         <div id="winget-grid" class="winget-grid"></div>
         <div class="terminal-output" id="winget-output"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1813,9 +1820,16 @@
 
       <div class="sec-head" style="margin-top:6px;">
         <div>
-          <h2 class="sec-title">AI Skill &amp; Prompt Kasası</h2>
-          <p class="sec-sub">Yapay zekadan tutarlı çıktı almak, token/kota yakmamak ve kendi ajan becerilerini yazmak için hazır kopyalanabilir şablonlar.</p>
+          <h2 class="sec-title">AI Skill, Taktikler &amp; Prompt Kasası (14 Şablon)</h2>
+          <p class="sec-sub">Yapay zekadan tutarlı çıktı almak, token/kota verimliliği sağlamak, güvenli kodlamak ve kendi ajan becerilerini yazmak için 14 hazır kopyalanabilir şablon.</p>
         </div>
+      </div>
+      <div class="filter-row" id="skill-filter-bar">
+        <button type="button" class="pill-btn active" data-scat="all">Tümü (14)</button>
+        <button type="button" class="pill-btn" data-scat="agent">Ajan &amp; Skill</button>
+        <button type="button" class="pill-btn" data-scat="prompt">Kota &amp; Prompt</button>
+        <button type="button" class="pill-btn" data-scat="design">Tasarım &amp; QA</button>
+        <button type="button" class="pill-btn" data-scat="video">Video &amp; Otomasyon</button>
       </div>
       <section id="skills-grid" class="grid-2"></section>
 
@@ -1823,9 +1837,9 @@
         <div class="panel-title-row">
           <div class="panel-title">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>Ücretliye Para Ödeme — Açık Kaynak Karşılaştırması</span>
+            <span>Popüler Araçlar &amp; Ücretsiz Açık Kaynak Alternatifleri</span>
           </div>
-          <span class="cat-tag ai">0 TL Alternatifler</span>
+          <span class="cat-tag ai">Açık Kaynak Rehberi</span>
         </div>
         <div class="table-wrap">
           <table class="cmp-table">
@@ -2060,6 +2074,35 @@
         </section>
       </div>
 
+      <!-- Legal, Copyright, Liability & KVKK Shield -->
+      <section id="legal-disclaimer" class="spot-card panel-box" style="border-color:var(--border-strong);">
+        <div class="panel-title-row">
+          <div class="panel-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span>Yasal Uyarı, Sorumluluk Reddi, Telif &amp; KVKK</span>
+          </div>
+          <span class="cat-tag web">Resmi Bilgilendirme</span>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="idea-item">
+            <strong style="font-size:0.86rem;">Marka &amp; Telif Bildirimi (DMCA)</strong>
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Sitede anılan tüm markalar (Microsoft, Windows, Google, Chrome, YouTube, Instagram, Adobe, NVIDIA, AMD vb.) ilgili hak sahiplerine aittir; herhangi bir resmi bağlılık yoktur. Telif veya içerik kaldırma (DMCA) talepleri için <a href="mailto:selimofline@gmail.com" style="color:var(--accent);font-weight:700;">selimofline@gmail.com</a> adresine yazabilirsiniz; bildirimlere 24 saat içinde dönüş yapılır.</p>
+          </div>
+          <div class="idea-item">
+            <strong style="font-size:0.86rem;">Barındırma Reddi (No Hosting)</strong>
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Bu sitede herhangi bir <span class="mono">.exe</span> kurulum dosyası, telifli medya veya kırılmış yazılım barındırılmaz. Tüm yönlendirmeler yalnızca resmi üretici sayfalarına, Microsoft Store'a veya açık kaynak GitHub repolarına gider.</p>
+          </div>
+          <div class="idea-item">
+            <strong style="font-size:0.86rem;">Sistem Komutları &amp; .bat Sorumluluk Reddi</strong>
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Paylaşılan Windows komutları ve oluşturulan <span class="mono">.bat</span> betikleri yalnızca eğitim ve bilgilendirme amaçlıdır. Uygulama öncesi Windows Sistem Geri Yükleme Noktası oluşturmanız ve indirilen araçları VirusTotal ile taramanız önerilir; tüm uygulama sorumluluğu kullanıcıya aittir.</p>
+          </div>
+          <div class="idea-item">
+            <strong style="font-size:0.86rem;">Antivirüs Yanlış Pozitif (False-Positive) &amp; KVKK</strong>
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Dijital imza sertifikası bulunmayan küçük açık kaynak GitHub araçları (ör. RustyFiles, Optimizer, WinUtil) bazen sezgisel antivirüs uyarısı verebilir; kaynak kodunu inceleyip VirusTotal'den geçirmeniz önerilir. KVKK kapsamında kişisel veri toplanmaz ve reklam çerezi kullanılmaz; favoriler, kontrol listesi ve tercihler yalnızca kendi tarayıcınızda (<span class="mono">localStorage</span>) saklanır.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- FAQ -->
       <section style="display:flex;flex-direction:column;gap:8px;" aria-label="Sık Sorulan Sorular">
         <details class="faq-item">
@@ -2082,7 +2125,7 @@
     </section>
 
     <footer>
-      TilkiGravi · <a href="mailto:selimofline@gmail.com" style="color:inherit;">selimofline@gmail.com</a> · Tüm kaynaklar ücretsiz ve resmi bağlantılardan derlenmiştir.
+      TilkiGravi · <a href="mailto:selimofline@gmail.com" style="color:inherit;">selimofline@gmail.com</a> · <button type="button" id="footer-legal-link" style="background:none;border:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0;">Yasal Uyarı &amp; Sorumluluk Reddi</button> · Tüm kaynaklar ücretsiz ve resmi bağlantılardan derlenmiştir.
     </footer>
   </main>
 
@@ -2123,7 +2166,7 @@
       }
 
       /* ================================================================
-         ALL 16 VIDEO ENTRIES + DIRECT SLUGS
+         ALL 19 VIDEO ENTRIES + DIRECT SLUGS
          ================================================================ */
       const VIDEOS = [
         {
@@ -2323,17 +2366,6 @@
           ]
         },
         {
-          slug: 'pes13',
-          tag: 'VİDEO #10',
-          date: '18.12.2026',
-          cat: 'other',
-          catLabel: 'Oyun & Diğer',
-          title: 'Kurulumsuz Tarayıcıda PES 2013 Oyna (4 Gamepad Destekli)',
-          links: [
-            { label: 'PES 2013 Web (Tarayıcıda Aç)', sub: 'pes13.optijuegos.net/pes13', url: 'https://pes13.optijuegos.net/pes13', primary: true }
-          ]
-        },
-        {
           slug: 'phonebox',
           tag: 'VİDEO #09',
           date: '18.12.2026',
@@ -2373,7 +2405,7 @@
           date: '18.12.2026',
           cat: 'win',
           catLabel: 'Windows & FPS',
-          title: "Windows'un Klasik Uygulamalarını Çöpe Atan 5 Ücretsiz Araç",
+          title: "Windows'un Yerleşik Araçlarına 5 Modern Ücretsiz Alternatif",
           links: [
             { label: '1. RustyFiles (GitHub)', sub: 'github.com/gelenmedya/rustyfiles', url: 'https://github.com/gelenmedya/rustyfiles', primary: true },
             { label: '2. Seelen UI (GitHub)', sub: 'github.com/eythaann/Seelen-UI', url: 'https://github.com/eythaann/Seelen-UI', primary: false },
@@ -2525,36 +2557,120 @@
       ];
 
       /* ================================================================
-         AI SKILL & PROMPT VAULT (FROM gıthup/data.js)
+         14 CLEAN SHAREABLE AI SKILLS, TACTICS & PROMPT VAULT
          ================================================================ */
       const SKILL_VAULT = [
         {
-          id: 'skill-md',
-          badge: 'Skill & Şablon',
-          title: 'SKILL.md Başlangıç İskeleti',
-          sub: 'Ajanlara tekrarlanabilir görev, sınır ve doğrulama kuralı öğreten standart dosya.',
-          code: '---\nname: ozel-gorev-motoru\ndescription: Kullanıcı [tetikleyici kelime] dediğinde otomatik devreye girer.\n---\n\n# Görev Amacı\nBu skill [net çıktı] üretmek için kullanılır.\n\n## Adımlar\n1. Önce mevcut dosyayı veya bağlamı kontrol et.\n2. Yalnızca istenen değişikliği yap.\n3. Doğrulama testini çalıştırmadan tamamlandı deme.\n\n## Yasaklar\n- Onaysız dosya silme.\n- Doğrulanmamış kütüphane önerme.'
+          id: 'skill-md-template',
+          cat: 'agent',
+          badge: 'Ajan & Skill',
+          title: '1. SKILL.md Modüler Ajan Becerisi İskeleti',
+          sub: 'Ajanlara tekrarlanabilir görev, net tetikleyici ve doğrulama kuralı öğreten standart .agents/skills/ dosyası.',
+          code: '---\nname: ozel-gorev-becerisi\ndescription: Kullanıcı [tetikleyici kelime] dediğinde devreye girer.\n---\n\n# Amaç\nBu beceri [hedef çıktı] üretmek için kullanılır.\n\n## Adımlar\n1. Önce hedef dosyanın yalnızca ilgili bölümünü oku.\n2. Yalnızca istenen değişikliği cerrahi olarak uygula.\n3. Test/doğrulama çıktısını görmeden tamamlandı deme.\n\n## Kısıtlar\n- Açık onay olmadan dosya silme.\n- Doğrulanmamış paket veya API adı önerme.'
         },
         {
-          id: 'zero-hallucination',
-          badge: 'Prompt',
-          title: 'Sıfır Halüsinasyon Teknik Araştırma Promptu',
-          sub: 'Uydurma API, hayali paket ve tahmin yürütmeyi durduran kanıt zorunluluğu.',
-          code: 'KANIT ZORUNLULUĞU:\n- Yalnızca doğrudan gördüğün dosya içeriğine, dokümantasyona veya komut çıktısına dayanarak yanıt ver.\n- Emin olmadığın veya doğrulayamadığın hiçbir komut, paket adı, API parametresi ya da dosya yolunu tahmin etme; açıkça "Doğrulanmadı" olarak işaretle.\n- Kod değişikliği öneriyorsan önce mevcut yapıyı kısaca özetle, sonra en az satırla kesin çözümü yaz.'
+          id: 'second-brain-wikilink',
+          cat: 'agent',
+          badge: 'Ajan & Skill',
+          title: '2. İkinci Beyin (Obsidian + [[wikilink]] Graf Hafıza)',
+          sub: 'Tüm kasayı her seferinde okutmak yerine INDEX.md haritası ve [[wikilink]] düğümleriyle yalnızca ilgili bağlamı çeken hafıza mimarisi.',
+          code: '# İKİNCİ BEYİN GRAF KURALI\n1. Ana klasörde tek bir INDEX.md haritası tut.\n2. Yeni karar veya ders çıktığında mikro-dosya yığını açma; ilgili kategori dosyasını güncelle.\n3. Bağlam çekerken yalnızca konuyla ilgili [[wikilink]] kümesini oku.\n4. Her güncelleme sonrası özet makbuzunu ve arama indeksini yenile.'
         },
         {
-          id: 'hybrid-quota',
-          badge: 'Kota Tasarrufu',
-          title: 'Hibrit Kota Yönetimi & Devir Özeti',
-          sub: 'Pro kotasını mimari plana saklayıp hızlı modele devreden sıfır kayıplı devir şablonu.',
-          code: '## PROJE DEVİR ÖZETİ\n- Proje Klasörü: [klasor_yolu]\n- Tamamlananlar: [1-2 madde]\n- Değişen Dosyalar: [dosya_1, dosya_2]\n- Son Test Çıktısı: [geçti / hata özeti]\n- Sıradaki Tek Adım: [net görev]\n\nBu özeti baz alarak sıfırdan dosya taramadan doğrudan sıradaki tek adımı uygula.'
+          id: 'multi-agent-ownership',
+          cat: 'agent',
+          badge: 'Ajan & Skill',
+          title: '3. Çoklu Ajan Paralel Bölüşüm & Dosya Sahipliği',
+          sub: 'Paralel çalışan ajanların aynı dosyaya yazmasını engelleyen rol ayrımı ve izole çalışma kopyası protokolü.',
+          code: 'PARALEL AJAN PROTOKOLÜ:\n- Her işçiye yalnızca kendi sahip olduğu klasör/dosya listesini ver.\n- Aynı anda kod yazan işçilere izole çalışma alanı (workspace share/branch) aç.\n- Denetçi (QA) rolünü kod yazardan ayır; salt okunur denetim + kanıtlı onay şartı koy.\n- İşçiler iş bitince durumu değil, doğrulanmış dosya/test sonucunu raporlar.'
         },
         {
-          id: 'free-tts-whisper',
-          badge: 'Ses & Video',
-          title: 'Ücretsiz TTS + Whisper Altyazı Akışı',
-          sub: 'Gemini Flash TTS duygu etiketi + yerel Whisper ile otomatik Türkçe .srt altyazı.',
-          code: 'pip install -U openai-whisper\nwhisper video.mp4 --model small --language tr --output_format srt\n\n# FFmpeg Ses + Video Birleştirme:\nffmpeg -y -i sahne.mp4 -i ses.mp3 -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest final.mp4'
+          id: 'llm-council-roles',
+          cat: 'prompt',
+          badge: 'Kota & Prompt',
+          title: '4. LLM Konseyi — 3 Rol ile Çapraz Karar Denetimi',
+          sub: 'Tek modelin kör noktasına takılmamak için Mimar, Denetçi ve Şüpheci Eleştirmen bakış açılarını sırayla çalıştıran karar kalıbı.',
+          code: 'KONSEY KARAR PROTOKOLÜ:\n1. [MİMAR]: Problemi en temiz ve sürdürülebilir mimariyle çöz.\n2. [ŞÜPHECİ ELEŞTİRMEN]: Güvenlik açığı, performans darboğazı ve edge-case risklerini acımasızca listele.\n3. [BAŞ DENETÇİ]: İki çıktıyı karşılaştır; yalnızca kanıtlı, uygulanabilir nihai kararı onayla.'
+        },
+        {
+          id: 'hybrid-quota-handoff',
+          cat: 'prompt',
+          badge: 'Kota & Prompt',
+          title: '5. Hibrit Model & Kota Tasarrufu + Handoff Şablonu',
+          sub: 'Üst modeli planlama ve denetime ayırıp seri kodlamayı hızlı modele devreden sıfır kayıplı sohbet geçiş özeti.',
+          code: '## PROJE DEVİR ÖZETİ (HANDOFF)\n- Hedef Klasör: [proje_dizini]\n- Tamamlananlar: [1-2 net madde]\n- Değişen Dosyalar: [dosya_a, dosya_b]\n- Son Doğrulama Çıktısı: [geçti / hata özeti]\n- Sıradaki Tek Adım: [net görev]\n\nBu özeti baz alarak tüm projeyi yeniden taramadan yalnızca sıradaki adımı uygula.'
+        },
+        {
+          id: 'zero-hallucination-research',
+          cat: 'prompt',
+          badge: 'Kota & Prompt',
+          title: '6. Sıfır Halüsinasyon Teknik Araştırma Promptu',
+          sub: 'Uydurma API, hayali paket veya tahmin yürütmeyi durduran kanıt zorunluluğu yönergesi.',
+          code: 'KANIT ZORUNLULUĞU:\n- Yalnızca doğrudan okuduğun dosya içeriğine, resmi dokümana veya komut çıktısına dayan.\n- Emin olmadığın hiçbir paket, bayrak, API parametresi veya dosya yolunu tahmin etme; açıkça "Doğrulanmadı" yaz.\n- Çözüm önerirken önce mevcut yapıyı kısaca özetle, ardından en az satırla kesin değişikliği sun.'
+        },
+        {
+          id: 'humanizer-tr-prompt',
+          cat: 'prompt',
+          badge: 'Kota & Prompt',
+          title: '7. Doğal Türkçe Metin Düzeltici (Humanizer) Promptu',
+          sub: 'Robotik yapay zeka klişelerini temizleyip sade, jargonsuz ve doğal Türkçe metin üreten düzenleme talimatı.',
+          code: 'GÖREV: Aşağıdaki metni doğal, akıcı ve net Türkçeye dönüştür.\nKURALLAR:\n- "Dijital dünyada çığır açan", "kusursuz deneyim" gibi kalıp AI klişelerini sil.\n- Uzun ve dolambaçlı cümleleri kısa, doğrudan cümlelere böl.\n- Anlamı ve teknik terimleri bozmadan samimi ama profesyonel bir ton kullan.'
+        },
+        {
+          id: 'systematic-debugging-4step',
+          cat: 'design',
+          badge: 'Tasarım & QA',
+          title: '8. Sistematik Hata Ayıklama (4 Adım Kök Neden)',
+          sub: 'Tahminle kod değiştirmek yerine kök nedeni kanıtlayıp tek cerrahi düzeltme yapan hata ayıklama disiplini.',
+          code: 'SİSTEMATİK HATA AYIKLAMA:\n1. Tekrar Üret: Hatayı aynı girdilerle deterministik olarak gözlemle.\n2. İzole Et: Değişen son katmanı ve tam hata satırını/stack trace bilgisini bul.\n3. Kök Nedeni Kanıtla: Semptomu gizleyen yama yerine asıl sebebi düzelt.\n4. Regresyon Testi: Düzeltmeden sonra tüm ilgili senaryoları yeniden çalıştır.'
+        },
+        {
+          id: 'verification-before-done',
+          cat: 'design',
+          badge: 'Tasarım & QA',
+          title: '9. Kanıtsız "Tamamlandı" Yasağı',
+          sub: 'Son düzenlemeden sonra gerçek derleme, sözdizimi ve çıktı kontrolü geçmeden işi bitmiş saymama kuralı.',
+          code: 'DOĞRULAMA KAPISI (SON DÜZENLEME SONRASI):\n- JS/TS: node --check veya build/test çıktısı 0 hata olmalı.\n- Python: python -m py_compile ve birim testleri geçmeli.\n- Web/UI: Canlı tarayıcıda 0 konsol hatası, 0 sayfa hatası ve 0 yatay taşma kanıtlanmalı.\n- Kanıt çıktısı görmeden "çalışıyor / bitti" beyanı verilmez.'
+        },
+        {
+          id: 'anti-ai-slop-ui',
+          cat: 'design',
+          badge: 'Tasarım & QA',
+          title: '10. Anti-AI-Slop Modern Arayüz Tasarım Anayasası',
+          sub: 'Çift tema color-scheme koruması, açık modda okunaklı <select>, sıfır OS emojisi ve Türkçe İ/ı güvenli tipografi.',
+          code: 'UI/UX KALİTE KURALLARI:\n- Çift Tema: html/body üzerinde color-scheme: dark/light + <select>/<option> tam kontrast.\n- Sıfır OS Emojisi: Arayüzde yalnızca keskin inline SVG ikonlar kullan.\n- Türkçe Güvencesi: CSS text-transform: uppercase yasak; gerekirse .toLocaleUpperCase("tr-TR") kullan.\n- GPU 60fps: Yalnızca transform ve opacity animasyonları + tabular-nums sayılar.'
+        },
+        {
+          id: 'playwright-qa-template',
+          cat: 'design',
+          badge: 'Tasarım & QA',
+          title: '11. Otomatik Tarayıcı QA Şablonu (Playwright)',
+          sub: '1440px masaüstü ve 390px mobil görünümlerde Koyu/Açık tema, konsol hatası ve yatay taşma kontrolü.',
+          code: 'from playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    b = p.chromium.launch()\n    for w, h in [(1440, 900), (390, 844)]:\n        pg = b.new_page(viewport={"width": w, "height": h})\n        errs = []\n        pg.on("pageerror", lambda e: errs.append(str(e)))\n        pg.goto("http://127.0.0.1:8080/index.html", wait_until="networkidle")\n        assert pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth")\n        assert len(errs) == 0\n    b.close()'
+        },
+        {
+          id: 'secure-env-shield',
+          cat: 'design',
+          badge: 'Tasarım & QA',
+          title: '12. Güvenli API Anahtarı Yönetimi (.env + .gitignore)',
+          sub: 'Kaynak koda veya ön yüze asla anahtar gömmeden yerel ortam dosyasıyla güvenli çalışma düzeni.',
+          code: '# .env (yalnızca yerel ortamda kalır)\nAPI_KEY=buraya_kendi_anahtarin\n\n# .env.example (repoda paylaşılabilir şablon)\nAPI_KEY=\n\n# .gitignore\n.env\n*.env.local'
+        },
+        {
+          id: 'whisper-ffmpeg-mastering',
+          cat: 'video',
+          badge: 'Video & Otomasyon',
+          title: '13. Ücretsiz Yerel Altyazı & Ses Mastering Hattı',
+          sub: 'faster-whisper ile kelime bazlı zaman damgası çıkarıp FFmpeg loudnorm (-14 LUFS) ile net ses masteringi üretme.',
+          code: '# 1) Yerel Türkçe altyazı (.srt)\npip install -U faster-whisper\n\n# 2) FFmpeg -14 LUFS ses dengeleme & BGM miksaj\nffmpeg -y -i vokal.wav -i bgm.mp3 -filter_complex "[0:a]loudnorm=I=-14:TP=-1.5:LRA=9[v];[1:a]volume=-30dB[b];[v][b]amix=inputs=2:duration=first" master_audio.wav'
+        },
+        {
+          id: 'hyperframes-ollama-n8n',
+          cat: 'video',
+          badge: 'Video & Otomasyon',
+          title: '14. Deterministik Dikey Video (HTML->MP4) + Ollama / n8n',
+          sub: 'HTML/CSS/GSAP sahnelerini FFmpeg ile 1080x1920 MP4 videoya çevirme ve Ollama/n8n ile yerel otomasyon kurma.',
+          code: '# HTML karelerinden deterministik MP4 birleştirme\nffmpeg -y -framerate 24 -i frames/f_%05d.jpg -i master_audio.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest final_reels.mp4\n\n# Yerel LLM + Otomasyon\nollama run qwen2.5:7b\nnpx n8n'
         }
       ];
 
@@ -2590,6 +2706,7 @@
       let activeTab = 'videos';
       let activeCat = 'all';
       let activeRepoCat = 'all';
+      let activeSkillCat = 'all';
       let sessionCopies = 0;
       let toastTimer = null;
 
@@ -3215,17 +3332,38 @@
       renderRepos();
 
       const skillsGridEl = document.getElementById('skills-grid');
-      skillsGridEl.innerHTML = SKILL_VAULT.map((sk) => `
-        <article class="spot-card prompt-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span class="cat-tag web">${escapeHtml(sk.badge)}</span>
-            <button type="button" class="copy-btn" data-copy-raw="${escapeHtml(sk.code)}">Şablonu Kopyala</button>
-          </div>
-          <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:800;">${escapeHtml(sk.title)}</h3>
-          <p style="font-size:0.82rem;color:var(--muted);">${escapeHtml(sk.sub)}</p>
-          <pre class="code-pre">${escapeHtml(sk.code)}</pre>
-        </article>
-      `).join('');
+      const skillFilterBar = document.getElementById('skill-filter-bar');
+
+      function renderSkills() {
+        const list = SKILL_VAULT.filter((sk) => activeSkillCat === 'all' || sk.cat === activeSkillCat);
+        skillsGridEl.innerHTML = list.map((sk) => `
+          <article class="spot-card prompt-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="cat-tag web">${escapeHtml(sk.badge)}</span>
+              <button type="button" class="copy-btn" data-copy-raw="${escapeHtml(sk.code)}">Şablonu Kopyala</button>
+            </div>
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:800;">${escapeHtml(sk.title)}</h3>
+            <p style="font-size:0.82rem;color:var(--muted);">${escapeHtml(sk.sub)}</p>
+            <pre class="code-pre">${escapeHtml(sk.code)}</pre>
+          </article>
+        `).join('');
+      }
+      skillFilterBar.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-scat]');
+        if (!b) return;
+        activeSkillCat = b.dataset.scat;
+        skillFilterBar.querySelectorAll('.pill-btn').forEach((x) => x.classList.toggle('active', x === b));
+        renderSkills();
+      });
+      renderSkills();
+
+      document.getElementById('footer-legal-link').addEventListener('click', () => {
+        switchTab('about');
+        requestAnimationFrame(() => {
+          const el = document.getElementById('legal-disclaimer');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
 
       /* ================================================================
          TAB 4: COMMUNITY (MODE A & B), GITHUB ISSUES FEED, POLL
@@ -3455,7 +3593,7 @@
       let paletteIdx = 0;
 
       const PALETTE_INDEX = [
-        { type: 'Sekme', title: 'Video Kaynakları', sub: '20 video ve resmi araç linki', action: () => switchTab('videos') },
+        { type: 'Sekme', title: 'Video Kaynakları', sub: '19 video ve resmi araç linki', action: () => switchTab('videos') },
         { type: 'Sekme', title: 'PC Araç & Komut Kasası', sub: 'Windows komutları, Winget builder, PC Doktoru', action: () => switchTab('tools') },
         { type: 'Sekme', title: "Repolarım & Skill'ler", sub: 'GitHub repoları, SKILL.md ve prompt kasası', action: () => switchTab('repos') },
         { type: 'Sekme', title: 'Topluluk & Destek', sub: 'Soru sor, proje paylaş, haftalık anket', action: () => switchTab('community') },

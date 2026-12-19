@@ -2374,7 +2374,7 @@
             </div>
             <span class="cat-tag" id="analytics-provider-badge">Telemetri Hazır</span>
           </div>
-          <p class="sec-sub" style="margin-top:0;">Bu merkezde uydurma ziyaretçi sayaçları yoktur. Veriler yalnızca kendi tarayıcındaki etkileşimini gösterir; genel trafik için <span class="mono">ANALYTICS_CONFIG</span> ile GoatCounter veya Cloudflare Web Analytics bağlanabilir.</p>
+          <p class="sec-sub" style="margin-top:0;">Bu merkezde uydurma ziyaretçi sayaçları yoktur. Aşağıdaki sayaçlar yalnızca kendi tarayıcındaki etkileşimini gösterir; genel site trafiği çerezsiz ve gizlilik odaklı Cloudflare Web Analytics ile anonim ölçülür.</p>
           <div class="grid-2" style="gap:8px;">
             <div class="spec-row"><span style="color:var(--muted);font-weight:600;">Kayıtlı Video</span><strong class="tabular" id="tel-favs">0</strong></div>
             <div class="spec-row"><span style="color:var(--muted);font-weight:600;">PC Bakım İlerlemesi</span><strong class="tabular" id="tel-chk">0%</strong></div>
@@ -2408,7 +2408,7 @@
           </div>
           <div class="idea-item">
             <strong style="font-size:0.86rem;">Antivirüs Yanlış Pozitif (False-Positive) &amp; KVKK</strong>
-            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Dijital imza sertifikası bulunmayan küçük açık kaynak GitHub araçları bazen sezgisel antivirüs uyarısı verebilir; kaynak kodunu inceleyip VirusTotal'den geçirmeniz önerilir. KVKK kapsamında kişisel veri toplanmaz ve reklam çerezi kullanılmaz; tercihler yalnızca kendi tarayıcınızda (<span class="mono">localStorage</span>) saklanır.</p>
+            <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Dijital imza sertifikası bulunmayan küçük açık kaynak GitHub araçları bazen sezgisel antivirüs uyarısı verebilir; kaynak kodunu inceleyip VirusTotal'den geçirmeniz önerilir. KVKK kapsamında kişisel veri toplanmaz ve reklam çerezi kullanılmaz; tercihler yalnızca kendi tarayıcınızda (<span class="mono">localStorage</span>) saklanır; genel trafik yalnızca çerezsiz Cloudflare Web Analytics ile anonim ölçülür.</p>
           </div>
         </div>
       </section>
@@ -2476,9 +2476,9 @@
       'use strict';
 
       const ANALYTICS_CONFIG = {
-        provider: 'none',
+        provider: 'cloudflare',
         goatcounterSite: '',
-        cloudflareToken: ''
+        cloudflareToken: 'bbe9d2656a8a4dce950f0642110e06d4'
       };
       (function initAnalytics() {
         const badge = document.getElementById('analytics-provider-badge');
@@ -2490,11 +2490,6 @@
           document.head.appendChild(s);
           if (badge) badge.textContent = 'GoatCounter Aktif';
         } else if (ANALYTICS_CONFIG.provider === 'cloudflare' && ANALYTICS_CONFIG.cloudflareToken) {
-          const s = document.createElement('script');
-          s.defer = true;
-          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-          s.dataset.cfBeacon = JSON.stringify({ token: ANALYTICS_CONFIG.cloudflareToken });
-          document.head.appendChild(s);
           if (badge) badge.textContent = 'Cloudflare Analytics Aktif';
         }
       })();
@@ -4362,5 +4357,6 @@
       }
     })();
   </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bbe9d2656a8a4dce950f0642110e06d4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

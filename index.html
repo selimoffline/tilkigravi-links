@@ -357,6 +357,8 @@
     .video-card {
       position: relative;
       overflow: hidden;
+      break-inside: avoid;
+      margin-bottom: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -597,17 +599,235 @@
       color: var(--accent-ink);
     }
 
-    /* Video Bento Grid */
+    /* True Zero-Gap Masonry Layout */
     .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-count: 2;
+      column-gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .video-grid { column-count: 1; }
+      .hero { padding: 20px; }
+      .hero-left { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+
+    /* Inline Community Idea Callout Card (Inside Masonry Flow) */
+    .idea-promo {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: 22px;
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.10));
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .idea-promo h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .idea-promo p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .idea-promo-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .idea-promo-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* Community & Idea Submission Section */
+    .community-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: 24px;
+    }
+    .comm-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
+    }
+    .comm-head h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .comm-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-top: 4px;
+    }
+    .comm-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
       align-items: start;
     }
     @media (max-width: 820px) {
-      .video-grid { grid-template-columns: 1fr; }
-      .hero { padding: 20px; }
-      .hero-left { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .comm-grid { grid-template-columns: 1fr; }
+      .community-section { padding: 20px; }
+    }
+    .comm-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .comm-cats {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .comm-cat {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .comm-cat.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+    .comm-input, .comm-textarea {
+      width: 100%;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .comm-textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .comm-input:focus, .comm-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+    .comm-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .comm-submit {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .comm-submit:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .comm-submit.secondary {
+      background: var(--surface-elev);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .comm-submit.secondary:hover {
+      border-color: var(--border-strong);
+    }
+    .comm-feed {
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .comm-feed-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .comm-feed-title span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .idea-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .idea-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .idea-item-tag {
+      color: var(--accent);
+    }
+    .idea-item-text {
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.42;
+      word-break: break-word;
     }
 
     .video-card {
@@ -922,6 +1142,48 @@
 
     <section id="video-list" class="video-grid"></section>
     <p id="empty-msg" class="empty-msg">Aramana uygun video kaynağı bulunamadı.</p>
+
+    <!-- Community & Video Idea Section -->
+    <section id="community" class="community-section">
+      <div class="comm-head">
+        <div>
+          <h2>Topluluk &amp; Video Fikri Öner</h2>
+          <p>Bir sonraki videoda incelememi istediğin bir uygulama, FPS ayarı, yapay zeka aracı ya da sorun varsa buraya yaz. Hepsini tek tek okuyorum.</p>
+        </div>
+        <span class="cat-tag ai">Açık Topluluk</span>
+      </div>
+
+      <div class="comm-grid">
+        <form id="idea-form" class="comm-form">
+          <div class="comm-cats" id="comm-cats">
+            <button type="button" class="comm-cat active" data-type="Video Fikri">Video Fikri</button>
+            <button type="button" class="comm-cat" data-type="Araç Önerisi">Araç Önerisi</button>
+            <button type="button" class="comm-cat" data-type="Sorun / Soru">Sorun / Soru</button>
+            <button type="button" class="comm-cat" data-type="Yorum">Yorum</button>
+          </div>
+          <input id="idea-user" class="comm-input" type="text" placeholder="Instagram / YouTube adın (isteğe bağlı, ör. @kullanici)" maxlength="50" />
+          <textarea id="idea-text" class="comm-textarea" placeholder="Örn: Windows 11'de RAM tüketimini düşüren ücretsiz araçları veya oyunlarda ping düşüren ayarları çek..." maxlength="500" required></textarea>
+          <div class="comm-actions">
+            <button type="submit" class="comm-submit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Fikri Gönder</span>
+            </button>
+            <button type="button" id="idea-dm-btn" class="comm-submit secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Kopyala &amp; DM'den At</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="comm-feed">
+          <div class="comm-feed-title">
+            <strong>Topluluktan Son Fikirler</strong>
+            <span id="comm-count">Canlı</span>
+          </div>
+          <div id="idea-feed-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
 
     <footer>TilkiGravi · Tüm kaynaklar ücretsiz ve resmi bağlantılardan derlenmiştir.</footer>
   </main>
@@ -1438,6 +1700,21 @@
           <div class="links-list">${linksHtml}</div>
         `;
         root.appendChild(card);
+
+        // Insert a clean community idea callout card inside the masonry flow
+        if (idx === 1 && filtered.length >= 3) {
+          const promo = document.createElement("aside");
+          promo.className = "idea-promo";
+          promo.innerHTML = `
+            <h3>Bir Sonraki Videoyu Sen Seç</h3>
+            <p>Aklında incelememi istediğin bir uygulama, FPS ayarı ya da ücretsiz yapay zeka aracı varsa topluluk kutusuna yaz, ben de okuyup çekeyim.</p>
+            <button type="button" class="idea-promo-btn" data-scroll-community>
+              <span>Fikir Öner</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </button>
+          `;
+          root.appendChild(promo);
+        }
       });
     }
 
@@ -1450,6 +1727,12 @@
     });
 
     root.addEventListener("click", (e) => {
+      const scrollBtn = e.target.closest("[data-scroll-community]");
+      if (scrollBtn) {
+        const sec = document.getElementById("community");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       const btn = e.target.closest(".copy-btn");
       if (!btn) return;
       const text = btn.dataset.copy;
@@ -1510,6 +1793,103 @@
       activeCat = btn.dataset.cat;
       filterBar.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
       renderVideos();
+
+    // Community Idea Board (local preview + GitHub Issues live feed & submission)
+    const commCats = document.getElementById("comm-cats");
+    const ideaForm = document.getElementById("idea-form");
+    const ideaUser = document.getElementById("idea-user");
+    const ideaText = document.getElementById("idea-text");
+    const ideaDmBtn = document.getElementById("idea-dm-btn");
+    const ideaFeedList = document.getElementById("idea-feed-list");
+    const commCount = document.getElementById("comm-count");
+
+    let activeIdeaType = "Video Fikri";
+    const LOCAL_IDEAS_KEY = "tg_community_ideas_v1";
+
+    commCats.addEventListener("click", (e) => {
+      const btn = e.target.closest(".comm-cat");
+      if (!btn) return;
+      activeIdeaType = btn.dataset.type;
+      commCats.querySelectorAll(".comm-cat").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+
+    function getLocalIdeas() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_IDEAS_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function renderIdeas(remoteItems = []) {
+      const locals = getLocalIdeas();
+      const merged = [...locals, ...remoteItems].slice(0, 6);
+      if (!merged.length) {
+        ideaFeedList.innerHTML = `
+          <div class="idea-item">
+            <div class="idea-item-top"><span class="idea-item-tag">İlk Sen Yaz</span><span>Topluluk</span></div>
+            <div class="idea-item-text">Henüz öneri yok. İlk video fikrini veya araç önerini sol taraftan gönder, inceleyip çekelim.</div>
+          </div>
+        `;
+        commCount.textContent = "İlk fikri bekliyor";
+        return;
+      }
+      commCount.textContent = merged.length + " öneri";
+      ideaFeedList.innerHTML = merged.map((it) => `
+        <div class="idea-item">
+          <div class="idea-item-top">
+            <span class="idea-item-tag">${escapeHtml(it.type || "Video Fikri")}</span>
+            <span>${escapeHtml(it.user || "Takipçi")}</span>
+          </div>
+          <div class="idea-item-text">${escapeHtml(it.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    let remoteIdeas = [];
+    renderIdeas(remoteIdeas);
+
+    fetch("https://api.github.com/repos/selimoffline/tilkigravi-links/issues?state=open&per_page=5")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((items) => {
+        if (!Array.isArray(items)) return;
+        remoteIdeas = items
+          .filter((i) => !i.pull_request)
+          .map((i) => ({
+            type: (i.title || "").split("]")[0].replace("[", "").trim() || "Video Fikri",
+            user: i.user ? "@" + i.user.login : "Topluluk",
+            text: (i.title || "").replace(/^\[[^\]]+\]\s*/, "") || i.body || ""
+          }));
+        renderIdeas(remoteIdeas);
+      })
+      .catch(() => {});
+
+    ideaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = (ideaText.value || "").trim();
+      if (!text) return;
+      const user = (ideaUser.value || "").trim() || "Anonim";
+      const locals = getLocalIdeas();
+      locals.unshift({ type: activeIdeaType, user, text });
+      localStorage.setItem(LOCAL_IDEAS_KEY, JSON.stringify(locals.slice(0, 5)));
+      renderIdeas(remoteIdeas);
+
+      const title = encodeURIComponent(`[${activeIdeaType}] ${text.slice(0, 80)}`);
+      const body = encodeURIComponent(`Gönderen: ${user}\nTür: ${activeIdeaType}\n\nFikir / Mesaj:\n${text}`);
+      window.open(`https://github.com/selimoffline/tilkigravi-links/issues/new?title=${title}&body=${body}`, "_blank", "noopener");
+      showToast("Fikrin kaydedildi ve gönderim ekranı açıldı");
+      ideaText.value = "";
+    });
+
+    ideaDmBtn.addEventListener("click", () => {
+      const text = (ideaText.value || "").trim();
+      const user = (ideaUser.value || "").trim();
+      const msg = text
+        ? `[${activeIdeaType}]${user ? " (" + user + ")" : ""}: ${text}`
+        : `[${activeIdeaType}] TilkiGravi için bir video fikrim var:`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      showToast("Mesaj kopyalandı, Instagram DM açılıyor");
+      window.open("https://ig.me/m/tilkigravi", "_blank", "noopener");
+    });
     });
 
     searchInput.addEventListener("input", renderVideos);
@@ -1538,6 +1918,103 @@
     });
 
     renderVideos();
+
+    // Community Idea Board (local preview + GitHub Issues live feed & submission)
+    const commCats = document.getElementById("comm-cats");
+    const ideaForm = document.getElementById("idea-form");
+    const ideaUser = document.getElementById("idea-user");
+    const ideaText = document.getElementById("idea-text");
+    const ideaDmBtn = document.getElementById("idea-dm-btn");
+    const ideaFeedList = document.getElementById("idea-feed-list");
+    const commCount = document.getElementById("comm-count");
+
+    let activeIdeaType = "Video Fikri";
+    const LOCAL_IDEAS_KEY = "tg_community_ideas_v1";
+
+    commCats.addEventListener("click", (e) => {
+      const btn = e.target.closest(".comm-cat");
+      if (!btn) return;
+      activeIdeaType = btn.dataset.type;
+      commCats.querySelectorAll(".comm-cat").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+
+    function getLocalIdeas() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_IDEAS_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function renderIdeas(remoteItems = []) {
+      const locals = getLocalIdeas();
+      const merged = [...locals, ...remoteItems].slice(0, 6);
+      if (!merged.length) {
+        ideaFeedList.innerHTML = `
+          <div class="idea-item">
+            <div class="idea-item-top"><span class="idea-item-tag">İlk Sen Yaz</span><span>Topluluk</span></div>
+            <div class="idea-item-text">Henüz öneri yok. İlk video fikrini veya araç önerini sol taraftan gönder, inceleyip çekelim.</div>
+          </div>
+        `;
+        commCount.textContent = "İlk fikri bekliyor";
+        return;
+      }
+      commCount.textContent = merged.length + " öneri";
+      ideaFeedList.innerHTML = merged.map((it) => `
+        <div class="idea-item">
+          <div class="idea-item-top">
+            <span class="idea-item-tag">${escapeHtml(it.type || "Video Fikri")}</span>
+            <span>${escapeHtml(it.user || "Takipçi")}</span>
+          </div>
+          <div class="idea-item-text">${escapeHtml(it.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    let remoteIdeas = [];
+    renderIdeas(remoteIdeas);
+
+    fetch("https://api.github.com/repos/selimoffline/tilkigravi-links/issues?state=open&per_page=5")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((items) => {
+        if (!Array.isArray(items)) return;
+        remoteIdeas = items
+          .filter((i) => !i.pull_request)
+          .map((i) => ({
+            type: (i.title || "").split("]")[0].replace("[", "").trim() || "Video Fikri",
+            user: i.user ? "@" + i.user.login : "Topluluk",
+            text: (i.title || "").replace(/^\[[^\]]+\]\s*/, "") || i.body || ""
+          }));
+        renderIdeas(remoteIdeas);
+      })
+      .catch(() => {});
+
+    ideaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = (ideaText.value || "").trim();
+      if (!text) return;
+      const user = (ideaUser.value || "").trim() || "Anonim";
+      const locals = getLocalIdeas();
+      locals.unshift({ type: activeIdeaType, user, text });
+      localStorage.setItem(LOCAL_IDEAS_KEY, JSON.stringify(locals.slice(0, 5)));
+      renderIdeas(remoteIdeas);
+
+      const title = encodeURIComponent(`[${activeIdeaType}] ${text.slice(0, 80)}`);
+      const body = encodeURIComponent(`Gönderen: ${user}\nTür: ${activeIdeaType}\n\nFikir / Mesaj:\n${text}`);
+      window.open(`https://github.com/selimoffline/tilkigravi-links/issues/new?title=${title}&body=${body}`, "_blank", "noopener");
+      showToast("Fikrin kaydedildi ve gönderim ekranı açıldı");
+      ideaText.value = "";
+    });
+
+    ideaDmBtn.addEventListener("click", () => {
+      const text = (ideaText.value || "").trim();
+      const user = (ideaUser.value || "").trim();
+      const msg = text
+        ? `[${activeIdeaType}]${user ? " (" + user + ")" : ""}: ${text}`
+        : `[${activeIdeaType}] TilkiGravi için bir video fikrim var:`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      showToast("Mesaj kopyalandı, Instagram DM açılıyor");
+      window.open("https://ig.me/m/tilkigravi", "_blank", "noopener");
+    });
   </script>
 </body>
 </html>

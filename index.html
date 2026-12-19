@@ -1551,11 +1551,14 @@
           <span class="sp-chip">Yapay Zeka Araçları</span>
         </div>
         <div class="comm-actions">
-          <a class="comm-submit" href="https://ig.me/m/tilkigravi" target="_blank" rel="noopener" style="text-decoration:none;">
-            <span>Instagram DM ile Ulaş</span>
+          <a class="comm-submit" href="mailto:selimofline@gmail.com?subject=TilkiGravi%20%C4%B0%C5%9F%20Birli%C4%9Fi" style="text-decoration:none;">
+            <span>E-posta Gönder</span>
+          </a>
+          <a class="comm-submit secondary" href="https://ig.me/m/tilkigravi" target="_blank" rel="noopener" style="text-decoration:none;">
+            <span>Instagram DM</span>
           </a>
           <button type="button" id="copy-sponsor-btn" class="comm-submit secondary">
-            <span>İş Birliği Metnini Kopyala</span>
+            <span>E-postayı Kopyala</span>
           </button>
         </div>
       </div>
@@ -1575,6 +1578,7 @@
         <span class="sp-chip">Resmi Instagram: @tilkigravi</span>
         <span class="sp-chip">Resmi YouTube: @TilkiGravi</span>
         <span class="sp-chip">Resmi GitHub: selimoffline</span>
+        <a class="sp-chip" href="mailto:selimofline@gmail.com" style="text-decoration:none;">E-posta: selimofline@gmail.com</a>
       </div>
       <p class="panel-desc" style="font-size:0.8rem;">Güvenlik notu: Bu hesaplar dışında TilkiGravi adını kullanarak para, dosya veya şifre isteyen taklit hesaplara itibar etmeyin.</p>
     </section>
@@ -1595,7 +1599,7 @@
       </details>
     </section>
 
-    <footer>TilkiGravi · Tüm kaynaklar ücretsiz ve resmi bağlantılardan derlenmiştir.</footer>
+    <footer>TilkiGravi · <a href="mailto:selimofline@gmail.com" style="color:inherit;">selimofline@gmail.com</a> · Tüm kaynaklar ücretsiz ve resmi bağlantılardan derlenmiştir.</footer>
   </main>
 
   <div id="toast" role="status" aria-live="polite">Komut panoya kopyalandı</div>
@@ -2309,11 +2313,10 @@
 
     // Sponsor Collaboration Brief Copy
     document.getElementById("copy-sponsor-btn").addEventListener("click", () => {
-      const brief = "Merhaba TilkiGravi, marka iş birliği / sponsorluk hakkında görüşmek istiyoruz. Ürün / Marka: ...";
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(brief).catch(() => {});
+        navigator.clipboard.writeText("selimofline@gmail.com").catch(() => {});
       }
-      showToast("İş birliği mesajı kopyalandı");
+      showToast("E-posta kopyalandı: selimofline@gmail.com");
     });
 
     // Community Idea Board (local preview + GitHub Issues live feed & submission)
@@ -2484,11 +2487,10 @@
 
     // Sponsor Collaboration Brief Copy
     document.getElementById("copy-sponsor-btn").addEventListener("click", () => {
-      const brief = "Merhaba TilkiGravi, marka iş birliği / sponsorluk hakkında görüşmek istiyoruz. Ürün / Marka: ...";
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(brief).catch(() => {});
+        navigator.clipboard.writeText("selimofline@gmail.com").catch(() => {});
       }
-      showToast("İş birliği mesajı kopyalandı");
+      showToast("E-posta kopyalandı: selimofline@gmail.com");
     });
 
     // Community Idea Board (local preview + GitHub Issues live feed & submission)

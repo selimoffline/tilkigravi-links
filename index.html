@@ -1640,7 +1640,7 @@
 
       <section class="stats-strip" aria-label="Kanal İstatistikleri">
         <div class="spot-card stat-tile">
-          <span class="stat-num accent" id="stat-videos">16</span>
+          <span class="stat-num accent" id="stat-videos">20</span>
           <span class="stat-lbl">Video Kaynağı</span>
         </div>
         <div class="spot-card stat-tile">
@@ -1665,7 +1665,7 @@
             </span>
             <input id="search-input" class="tg-input search-input" type="search" placeholder="Video, araç, komut veya #etiket ara..." autocomplete="off" />
           </div>
-          <div class="count-pill"><strong id="video-count">16</strong> video kaynağı</div>
+          <div class="count-pill"><strong id="video-count">20</strong> video kaynağı</div>
         </div>
         <div class="filter-row" id="filter-bar">
           <button class="pill-btn active" data-cat="all" type="button">Tümü</button>
@@ -2127,6 +2127,72 @@
          ================================================================ */
       const VIDEOS = [
         {
+          slug: 'doktor',
+          tag: 'VİDEO #22 · YENİ',
+          date: '20.12.2026',
+          cat: 'win',
+          catLabel: 'Windows & FPS',
+          featured: true,
+          title: 'Bilgisayar Doktoru 3 Komut (Formatsız Windows Onarımı)',
+          commands: [
+            { label: 'Admin CMD (Sistem İmajı Onar)', code: 'DISM /Online /Cleanup-Image /RestoreHealth' },
+            { label: 'Admin CMD (Sistem Dosyası Tara)', code: 'sfc /scannow' },
+            { label: 'CMD (Tüm Programları Güncelle)', code: 'winget upgrade --all' }
+          ],
+          links: [
+            { label: 'Site İçi Komut Kasası & .bat Üreticiyi Aç', sub: 'PC Araç & Komut Kasası Sekmesi', onTab: 'tools', primary: true },
+            { label: 'Microsoft Resmi SFC & DISM Rehberi', sub: 'learn.microsoft.com/windows-commands/sfc', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc', primary: false }
+          ]
+        },
+        {
+          slug: 'ram',
+          tag: 'VİDEO #21 · YENİ',
+          date: '20.12.2026',
+          cat: 'win',
+          catLabel: 'Windows & FPS',
+          featured: true,
+          title: 'Boşta RAM Yiyen Servisleri Durdur (Mem Reduct & ISLC)',
+          commands: [
+            { label: 'Çalıştır / CMD (Görev Yöneticisi)', code: 'taskmgr' }
+          ],
+          links: [
+            { label: 'Mem Reduct — Açık Kaynak RAM Temizleyici', sub: 'github.com/henrypp/memreduct', url: 'https://github.com/henrypp/memreduct', primary: true },
+            { label: 'ISLC — Akıllı Standby List Cleaner (Oyun Takılma Önleyici)', sub: 'wagnardsoft.com/content/Intelligent-standby-list-cleaner-ISLC-v1034-Released', url: 'https://www.wagnardsoft.com/content/Intelligent-standby-list-cleaner-ISLC-v1034-Released', primary: false },
+            { label: '10 Adımlı PC Hızlandırma Kontrol Listesini Aç', sub: 'PC Araç & Komut Kasası Sekmesi', onTab: 'tools', primary: false }
+          ]
+        },
+        {
+          slug: 'format',
+          tag: 'VİDEO #20 · YENİ',
+          date: '20.12.2026',
+          cat: 'win',
+          catLabel: 'Windows & FPS',
+          featured: true,
+          title: 'Format Sonrası İlk 10 Dakika (15 Programı 10 Saniyede Kur)',
+          commands: [
+            { label: 'Tek Komut Winget Örneği', code: 'winget install -e --id M2Team.NanaZip VideoLAN.VLC ShareX.ShareX' }
+          ],
+          links: [
+            { label: 'Site İçi Winget Paket & .bat Oluşturucuyu Aç', sub: '17 Programdan Kendi Tek Komutunu Oluştur', onTab: 'tools', primary: true },
+            { label: 'UniGetUI — Görsel Winget Paket Yöneticisi', sub: 'github.com/MartiCliment/UniGetUI', url: 'https://github.com/MartiCliment/UniGetUI', primary: false },
+            { label: 'Ninite — Tarayıcıdan Çoklu Kurulum', sub: 'ninite.com', url: 'https://ninite.com/', primary: false }
+          ]
+        },
+        {
+          slug: 'yardimlasma',
+          tag: 'VİDEO #19 · YENİ',
+          date: '20.12.2026',
+          cat: 'web',
+          catLabel: 'Web Araçları',
+          featured: true,
+          title: 'TilkiGravi V2 Komuta Merkezi & 7/24 Yardımlaşma / Proje Paylaşımı',
+          links: [
+            { label: 'Topluluk & Ücretsiz Proje Paylaşımı Sekmesini Aç', sub: 'PC Sorunu Sor veya Kendi GitHub Reponu Paylaş', onTab: 'community', primary: true },
+            { label: 'PC Araç, Winget & .bat Kasasına Git', sub: 'Hazır Komutlar ve PC Doktoru', onTab: 'tools', primary: false },
+            { label: 'TilkiGravi Açık Kaynak GitHub Reposu', sub: 'github.com/selimoffline/tilkigravi-links', url: 'https://github.com/selimoffline/tilkigravi-links', primary: false }
+          ]
+        },
+        {
           slug: 'pixelperch',
           tag: 'VİDEO #08 · YENİ',
           date: '19.12.2026',
@@ -2453,6 +2519,8 @@
         { name: 'sandboxie-plus/Sandboxie', cat: 'win', tag: 'Güvenlik', desc: 'Şüpheli dosya ve programları ana Windows sistemine dokunmadan izole kutuda çalıştırır.', url: 'https://github.com/sandboxie-plus/Sandboxie' },
         { name: 'browser-use/browser-use', cat: 'ai', tag: 'AI Ajan', desc: 'Yapay zekaya tarayıcıyı gerçek bir kullanıcı gibi gezdiren ve görev yaptıran açık ajan.', url: 'https://github.com/browser-use/browser-use' },
         { name: 'openclaw/openclaw', cat: 'ai', tag: 'AI Asistan', desc: 'WhatsApp veya mesajlaşma üzerinden bilgisayar görevlerini yönetebilen açık kaynak AI.', url: 'https://github.com/openclaw/openclaw' },
+        { name: 'henrypp/memreduct', cat: 'win', tag: 'RAM Temizleyici', desc: 'Sistem önbelleğini ve boşta biriken RAM yükünü tek tıkla güvenli şekilde temizler.', url: 'https://github.com/henrypp/memreduct' },
+        { name: 'MartiCliment/UniGetUI', cat: 'win', tag: 'Paket Yöneticisi', desc: 'Winget, Scoop ve Chocolatey uygulamalarını tek arayüzden kurup günceller.', url: 'https://github.com/MartiCliment/UniGetUI' },
         { name: 'avenoxai (İkinci Beyin)', cat: 'ai', tag: 'Hafıza & Skill', desc: 'Sürekli hatırlayan İkinci Beyin, ajan skill sistemleri ve Türkçe açık kaynak araçlar.', url: 'https://github.com/avenoxai' }
       ];
 
@@ -2735,15 +2803,28 @@
             </div>
           `).join('');
 
-          const linksHtml = v.links.map((l) => `
-            <a class="link-btn ${l.primary ? 'primary' : ''} ${l.isVideo ? 'video-link' : ''}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
-              <span class="link-meta">
-                <span class="link-label">${escapeHtml(l.label)}</span>
-                <span class="link-sub">${escapeHtml(l.sub)}</span>
-              </span>
-              <span style="flex-shrink:0;display:flex;opacity:0.86;">${l.isVideo ? playSvg : arrowSvg}</span>
-            </a>
-          `).join('');
+          const linksHtml = v.links.map((l) => {
+            if (l.onTab) {
+              return `
+                <button type="button" class="link-btn ${l.primary ? 'primary' : ''}" data-jump-tab="${escapeHtml(l.onTab)}" style="width:100%;text-align:left;font-family:inherit;cursor:pointer;">
+                  <span class="link-meta">
+                    <span class="link-label">${escapeHtml(l.label)}</span>
+                    <span class="link-sub">${escapeHtml(l.sub)}</span>
+                  </span>
+                  <span style="flex-shrink:0;display:flex;opacity:0.86;">${arrowSvg}</span>
+                </button>
+              `;
+            }
+            return `
+              <a class="link-btn ${l.primary ? 'primary' : ''} ${l.isVideo ? 'video-link' : ''}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
+                <span class="link-meta">
+                  <span class="link-label">${escapeHtml(l.label)}</span>
+                  <span class="link-sub">${escapeHtml(l.sub)}</span>
+                </span>
+                <span style="flex-shrink:0;display:flex;opacity:0.86;">${l.isVideo ? playSvg : arrowSvg}</span>
+              </a>
+            `;
+          }).join('');
 
           card.innerHTML = `
             <div class="card-head">
@@ -2812,6 +2893,9 @@
       searchInput.addEventListener('input', renderVideos);
 
       document.addEventListener('click', (e) => {
+        const jumpTabBtn = e.target.closest('[data-jump-tab]');
+        if (jumpTabBtn) { switchTab(jumpTabBtn.dataset.jumpTab); return; }
+
         const favBtn = e.target.closest('[data-fav]');
         if (favBtn) { toggleFav(favBtn.dataset.fav); return; }
 
@@ -3371,7 +3455,7 @@
       let paletteIdx = 0;
 
       const PALETTE_INDEX = [
-        { type: 'Sekme', title: 'Video Kaynakları', sub: '16 video ve resmi araç linki', action: () => switchTab('videos') },
+        { type: 'Sekme', title: 'Video Kaynakları', sub: '20 video ve resmi araç linki', action: () => switchTab('videos') },
         { type: 'Sekme', title: 'PC Araç & Komut Kasası', sub: 'Windows komutları, Winget builder, PC Doktoru', action: () => switchTab('tools') },
         { type: 'Sekme', title: "Repolarım & Skill'ler", sub: 'GitHub repoları, SKILL.md ve prompt kasası', action: () => switchTab('repos') },
         { type: 'Sekme', title: 'Topluluk & Destek', sub: 'Soru sor, proje paylaş, haftalık anket', action: () => switchTab('community') },

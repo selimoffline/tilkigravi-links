@@ -1,272 +1,898 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="googlebot" content="noindex, nofollow" />
-  <title>TilkiGravi — Video Kaynakları &amp; Linkler</title>
+  <title>TilkiGravi — Video Kaynakları &amp; Link Merkezi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8FAFC;
-      --card: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #475569;
-      --line: #E2E8F0;
-      --red: #DC2626;
-      --red-soft: rgba(220, 38, 38, 0.08);
-      --blue: #2563EB;
+      color-scheme: dark;
+      --bg: #080d18;
+      --bg-glow-1: rgba(239, 68, 68, 0.14);
+      --bg-glow-2: rgba(245, 158, 11, 0.11);
+      --surface: #111827;
+      --surface-elev: #172133;
+      --surface-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-ink: #0f172a;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
     }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --bg-glow-1: rgba(220, 38, 38, 0.07);
+      --bg-glow-2: rgba(245, 158, 11, 0.08);
+      --surface: #ffffff;
+      --surface-elev: #f8fafc;
+      --surface-soft: rgba(15, 23, 42, 0.04);
+      --border: #e2e8f0;
+      --border-strong: rgba(220, 38, 38, 0.35);
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --accent-ink: #ffffff;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.09);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.10);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.09);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.07) 0%, transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 14% 6%, var(--bg-glow-1) 0%, transparent 38%),
+        radial-gradient(circle at 86% 8%, var(--bg-glow-2) 0%, transparent 36%),
         var(--bg);
       color: var(--ink);
-      min-height: 100vh;
-      padding: 40px 18px 64px;
-      display: flex;
-      justify-content: center;
+      padding: 28px 18px 72px;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .wrap {
+
+    .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 1080px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
-    .profile {
-      text-align: center;
+
+    /* Top bar */
+    .topbar {
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-    }
-    h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .bio {
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 440px;
-    }
-    .socials {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .soc-pill {
+    .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
       color: var(--ink);
-      text-decoration: none;
-      font-size: 0.85rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--accent));
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
       font-weight: 700;
+      cursor: pointer;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .soc-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--red);
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
-    .section-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 4px;
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
     }
-    .video-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 260px;
+      flex: 1;
+    }
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--red));
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.24);
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .hero-copy {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
     }
-    .video-head {
+    .hero-copy h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero-copy p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .soc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .soc-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .soc-btn.yt:hover { border-color: var(--red); }
+
+    /* Controls: Search + Filter Pills */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-ico {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input::placeholder { color: var(--muted); font-weight: 500; }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .count-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .count-pill strong { color: var(--ink); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-pill:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Video Bento Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .video-grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px; }
+      .hero-left { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .video-card.featured {
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .ep-tag {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      color: var(--red);
-      background: var(--red-soft);
       padding: 4px 10px;
       border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      letter-spacing: 0.03em;
     }
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .cat-tag.win { background: var(--blue-soft); color: var(--blue); }
+    .cat-tag.ai { background: var(--green-soft); color: var(--green); }
     .ep-date {
       font-size: 0.76rem;
-      color: var(--muted);
       font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
     .video-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.35;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
+
+    /* Copyable Command Box */
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-elev);
+      border: 1px dashed var(--border-strong);
+    }
+    .cmd-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Link Buttons */
     .links-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-top: auto;
     }
     .link-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 13px;
-      background: #F8FAFC;
-      border: 1px solid var(--line);
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
       text-decoration: none;
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: 0.87rem;
       font-weight: 700;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      transition: all 0.15s ease;
     }
     .link-btn:hover {
-      background: #FFFFFF;
-      border-color: var(--ink);
-      transform: translateY(-1px);
+      border-color: var(--accent);
+      transform: translateX(2px);
     }
     .link-btn.primary {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
     .link-btn.primary:hover {
-      background: var(--red);
-      border-color: var(--red);
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .link-btn.video-link {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: var(--ink);
+    }
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .link-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .link-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      opacity: 0.75;
-      display: block;
-      margin-top: 2px;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .arrow {
-      font-size: 1rem;
+    .arrow-ico {
       flex-shrink: 0;
-    }
-    .plan-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 520px) {
-      .plan-grid { grid-template-columns: 1fr; }
-    }
-    .plan-box {
-      background: #F8FAFC;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      opacity: 0.85;
     }
-    .plan-box.ultra {
-      background: #0F172A;
-      color: #FFFFFF;
-      border-color: #0F172A;
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 600;
     }
-    .plan-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--blue);
-    }
-    .plan-box.ultra .plan-badge {
-      background: var(--red);
-      color: #FFFFFF;
-    }
-    .plan-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
-      line-height: 1.4;
-    }
-    .plan-list li {
-      padding-left: 14px;
-      position: relative;
-    }
-    .plan-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--red);
-      font-weight: 800;
-    }
-    .plan-box.ultra .plan-list li::before {
-      color: #FACC15;
-    }
+
     footer {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--green);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="profile">
-      <img class="avatar" src="avatar.png" alt="TilkiGravi" />
-      <h1>@tilkigravi</h1>
-      <p class="bio">Google, Antigravity ve yapay zeka videolarında bahsedilen tüm araçlar, GitHub repoları ve açık kaynaklar burada.</p>
-      <div class="socials">
-        <a class="soc-pill" href="https://www.youtube.com/@TilkiGravi" target="_blank" rel="noopener">YouTube</a>
-        <a class="soc-pill" href="https://www.instagram.com/tilkigravi/" target="_blank" rel="noopener">Instagram</a>
+  <main class="container">
+    <nav class="topbar">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>TilkiGravi Link Merkezi</span>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Tema değiştir">
+        <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <span id="theme-label">Açık Tema</span>
+      </button>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-left">
+        <div class="avatar-ring">
+          <img class="avatar" src="avatar.png" alt="TilkiGravi" />
+        </div>
+        <div class="hero-copy">
+          <h1>@tilkigravi</h1>
+          <p>Windows hızlandırma, FPS ayarları, yapay zeka ve ücretsiz açık kaynak araçlar. Videolardaki tüm linkler ve tek tıkla kopyalanan komutlar burada.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="soc-btn yt" href="https://www.youtube.com/@TilkiGravi" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>YouTube</span>
+        </a>
+        <a class="soc-btn" href="https://www.instagram.com/tilkigravi/" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
       </div>
     </header>
 
-    <div class="section-title">Videolardaki Kaynaklar</div>
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="search-input" class="search-input" type="search" placeholder="Video, araç veya komut ara..." autocomplete="off" />
+        </div>
+        <div class="count-pill"><strong id="video-count">0</strong> video kaynağı</div>
+      </div>
 
-    <section id="video-list"></section>
+      <div class="filters" id="filter-bar">
+        <button class="filter-pill active" data-cat="all" type="button">Tümü</button>
+        <button class="filter-pill" data-cat="win" type="button">Windows &amp; FPS</button>
+        <button class="filter-pill" data-cat="ai" type="button">Yapay Zeka</button>
+        <button class="filter-pill" data-cat="web" type="button">Web Araçları</button>
+        <button class="filter-pill" data-cat="other" type="button">Oyun &amp; Diğer</button>
+      </div>
+    </section>
 
-    <footer>TilkiGravi · Yalnızca doğrudan bağlantı ile erişilebilir</footer>
+    <section id="video-list" class="video-grid"></section>
+    <p id="empty-msg" class="empty-msg">Aramana uygun video kaynağı bulunamadı.</p>
+
+    <footer>TilkiGravi · Tüm kaynaklar ücretsiz ve resmi bağlantılardan derlenmiştir.</footer>
   </main>
+
+  <div id="toast" role="status" aria-live="polite">Komut panoya kopyalandı</div>
 
   <script>
     const VIDEOS = [
       {
+        tag: "VİDEO #08 · YENİ",
+        date: "19.12.2026",
+        cat: "win",
+        catLabel: "Windows & FPS",
+        featured: true,
+        title: "PixelPerch — Windows 11 İçin 2 MB Dinamik Ada & Cam Dock",
+        links: [
+          {
+            label: "Microsoft Store'dan Ücretsiz Kur (PixelPerch)",
+            sub: "apps.microsoft.com/search?query=PixelPerch",
+            url: "https://apps.microsoft.com/search?query=PixelPerch",
+            primary: true
+          },
+          {
+            label: "PixelPerch (GitHub Açık Kaynak)",
+            sub: "github.com/Rover1218/PixelPerch",
+            url: "https://github.com/Rover1218/PixelPerch",
+            primary: false
+          },
+          {
+            label: "YouTube Shorts Videosunu İzle",
+            sub: "youtube.com/shorts/IOAH28VPyGQ",
+            url: "https://www.youtube.com/shorts/IOAH28VPyGQ",
+            isVideo: true
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #16 · POPÜLER",
+        date: "19.12.2026",
+        cat: "win",
+        catLabel: "Windows & FPS",
+        featured: true,
+        title: "2026 FPS Artırma Rehberi (Çekirdek Yalıtımı, ReBAR, Nihai Performans)",
+        commands: [
+          {
+            label: "CMD (Nihai Performans)",
+            code: "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61"
+          },
+          {
+            label: "PowerShell (WinUtil)",
+            code: "irm https://christitus.com/win | iex"
+          }
+        ],
+        links: [
+          {
+            label: "WinUtil — Açık Kaynak Windows GUI",
+            sub: "github.com/ChrisTitusTech/winutil",
+            url: "https://github.com/ChrisTitusTech/winutil",
+            primary: true
+          },
+          {
+            label: "Optimizer — Performans & Gizlilik GUI",
+            sub: "github.com/hellzerg/optimizer",
+            url: "https://github.com/hellzerg/optimizer",
+            primary: false
+          },
+          {
+            label: "Mojo Gaming Mode — Otomatik Oyun Modu",
+            sub: "github.com/mojouto3/mojo-gaming-mode",
+            url: "https://github.com/mojouto3/mojo-gaming-mode",
+            primary: false
+          },
+          {
+            label: "YouTube Shorts Videosunu İzle",
+            sub: "youtube.com/shorts/onLunfQUEqQ",
+            url: "https://www.youtube.com/shorts/onLunfQUEqQ",
+            isVideo: true
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #18",
+        date: "19.12.2026",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
+        title: "Google'ın Kimsenin Bilmediği Ücretsiz Seslendirme Modeli (0 TL)",
+        links: [
+          {
+            label: "Google AI Studio (Generate Media → Speech)",
+            sub: "aistudio.google.com",
+            url: "https://aistudio.google.com/",
+            primary: true
+          },
+          {
+            label: "Gemini TTS API Dokümantasyonu",
+            sub: "ai.google.dev/gemini-api/docs/speech-generation",
+            url: "https://ai.google.dev/gemini-api/docs/speech-generation",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #17",
+        date: "19.12.2026",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
+        title: "Google Antigravity 4 Altın Silah (Skill, /compact, /goal, /swarm)",
+        links: [
+          {
+            label: "Google Antigravity (Resmi Site)",
+            sub: "antigravity.google",
+            url: "https://antigravity.google/",
+            primary: true
+          },
+          {
+            label: "Google AI Studio & Gemini API",
+            sub: "ai.google.dev",
+            url: "https://ai.google.dev/",
+            primary: false
+          },
+          {
+            label: "Avenox GitHub (İkinci Beyin & Skill Sistemleri)",
+            sub: "github.com/avenoxai",
+            url: "https://github.com/avenoxai",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #15",
+        date: "18.12.2026",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
+        title: "Chrome İçindeki 3 Gizli Yapay Zeka Özelliği (Eklentisiz)",
+        links: [
+          {
+            label: "Google Chrome (Masaüstü Güncelleme)",
+            sub: "google.com/chrome",
+            url: "https://www.google.com/chrome/",
+            primary: true
+          },
+          {
+            label: "Google Gemini Web",
+            sub: "gemini.google.com",
+            url: "https://gemini.google.com/",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #14",
+        date: "18.12.2026",
+        cat: "web",
+        catLabel: "Web Araçları",
+        title: "Kurulumsuz Tarayıcıda Çalışan 4 Efsane Ücretsiz Site",
+        links: [
+          {
+            label: "1. Photopea (Tarayıcıda Ücretsiz Photoshop)",
+            sub: "photopea.com",
+            url: "https://www.photopea.com/",
+            primary: true
+          },
+          {
+            label: "2. PairDrop (Kurulumsuz Telefon ↔ PC Aktarım)",
+            sub: "pairdrop.net",
+            url: "https://pairdrop.net/",
+            primary: false
+          },
+          {
+            label: "3. Excalidraw (Akış Şeması & Proje Tahtası)",
+            sub: "excalidraw.com",
+            url: "https://excalidraw.com/",
+            primary: false
+          },
+          {
+            label: "4. TinyWow (200+ PDF, Video & Görsel Aracı)",
+            sub: "tinywow.com",
+            url: "https://tinywow.com/",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #13",
+        date: "18.12.2026",
+        cat: "web",
+        catLabel: "Web Araçları",
+        title: "Google 15 GB Depolamayı Para Ödemeden Boşaltan 3 Gizli Adım",
+        commands: [
+          {
+            label: "Gmail Arama Kodu",
+            code: "has:attachment larger:10M"
+          }
+        ],
+        links: [
+          {
+            label: "Google One Depolama Yönetimi",
+            sub: "one.google.com/storage",
+            url: "https://one.google.com/storage",
+            primary: true
+          },
+          {
+            label: "Google Fotoğraflar Depolama Temizliği",
+            sub: "photos.google.com/quotamanagement",
+            url: "https://photos.google.com/quotamanagement",
+            primary: false
+          },
+          {
+            label: "Google Drive Büyük Dosyalar",
+            sub: "drive.google.com/drive/quota",
+            url: "https://drive.google.com/drive/quota",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #12",
+        date: "18.12.2026",
+        cat: "win",
+        catLabel: "Windows & FPS",
+        title: "PC Güvenlik, Donanım Testi ve İndirme Paketi (5 Ücretsiz Araç)",
+        links: [
+          {
+            label: "1. Sandboxie-Plus (Güvenli Sanal Kutu)",
+            sub: "github.com/sandboxie-plus/Sandboxie",
+            url: "https://github.com/sandboxie-plus/Sandboxie",
+            primary: true
+          },
+          {
+            label: "2. CrystalDiskInfo (SSD / Disk Sağlığı)",
+            sub: "github.com/hiyohiyo/CrystalDiskInfo",
+            url: "https://github.com/hiyohiyo/CrystalDiskInfo",
+            primary: false
+          },
+          {
+            label: "3. HWiNFO (Detaylı Donanım Doğrulama)",
+            sub: "hwinfo.com",
+            url: "https://www.hwinfo.com/",
+            primary: false
+          },
+          {
+            label: "4. JDownloader 2 (Hızlı İndirme Yöneticisi)",
+            sub: "jdownloader.org/jdownloader2",
+            url: "https://jdownloader.org/jdownloader2",
+            primary: false
+          },
+          {
+            label: "5. Nectar (Windows Cam Efektli Dock)",
+            sub: "github.com/kua8/Nectar",
+            url: "https://github.com/kua8/Nectar",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #11",
+        date: "18.12.2026",
+        cat: "win",
+        catLabel: "Windows & FPS",
+        title: "Windows 11 Temizlik & Reklam Kapatma Paketi",
+        commands: [
+          {
+            label: "PowerShell (Win11Debloat)",
+            code: "irm https://debloat.raphi.re/ | iex"
+          }
+        ],
+        links: [
+          {
+            label: "1. Win11Debloat (Gereksiz Uygulama Temizliği)",
+            sub: "github.com/Raphire/Win11Debloat",
+            url: "https://github.com/Raphire/Win11Debloat",
+            primary: true
+          },
+          {
+            label: "2. OFGB — Sistem Reklamlarını Kapat",
+            sub: "github.com/xM4ddy/OFGB",
+            url: "https://github.com/xM4ddy/OFGB",
+            primary: false
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #10",
+        date: "18.12.2026",
+        cat: "other",
+        catLabel: "Oyun & Diğer",
+        title: "Kurulumsuz Tarayıcıda PES 2013 Oyna (4 Gamepad Destekli)",
+        links: [
+          {
+            label: "PES 2013 Web (Tarayıcıda Aç)",
+            sub: "pes13.optijuegos.net/pes13",
+            url: "https://pes13.optijuegos.net/pes13",
+            primary: true
+          }
+        ]
+      },
+      {
+        tag: "VİDEO #09",
+        date: "18.12.2026",
+        cat: "other",
+        catLabel: "Oyun & Diğer",
+        title: "PhoneBox — Eski Telefonu PC Kontrol & Telemetri Ekranı Yap",
+        links: [
+          {
+            label: "PhoneBox (GitHub)",
+            sub: "github.com/ersinkoc/phonebox",
+            url: "https://github.com/ersinkoc/phonebox",
+            primary: true
+          }
+        ]
+      },
+      {
         tag: "VİDEO #06",
         date: "18.12.2026",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
         title: "Sınava 1 Hafta Kala 200 Sayfalık Ders Notu (NotebookLM)",
         links: [
           {
@@ -280,6 +906,8 @@
       {
         tag: "VİDEO #05",
         date: "18.12.2026",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
         title: "WhatsApp'tan PC Yöneten & Tarayıcı Kullanan 2 Açık Kaynak AI",
         links: [
           {
@@ -299,6 +927,8 @@
       {
         tag: "VİDEO #04",
         date: "18.12.2026",
+        cat: "win",
+        catLabel: "Windows & FPS",
         title: "Windows'un Klasik Uygulamalarını Çöpe Atan 5 Ücretsiz Araç",
         links: [
           {
@@ -342,10 +972,12 @@
       {
         tag: "VİDEO #02",
         date: "17.12.2026",
-        title: "Paranızın Hakkını Alamıyorsunuz! (Google AI Pro & Ultra Gizli Özellikler)",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
+        title: "Paranızın Hakkını Alamıyorsunuz! (Google AI Pro & Ultra Özellikleri)",
         links: [
           {
-            label: "Google AI Ayrıcalıkları & Tüm Araç Linkleri",
+            label: "Google AI Planları & Tüm Araçlar",
             sub: "one.google.com/about/google-ai-plans",
             url: "https://one.google.com/about/google-ai-plans/",
             primary: true
@@ -354,17 +986,19 @@
             label: "YouTube Videosunu İzle",
             sub: "youtu.be/glFTzqTUZnE",
             url: "https://youtu.be/glFTzqTUZnE",
-            primary: false
+            isVideo: true
           }
         ]
       },
       {
         tag: "VİDEO #01",
         date: "16.12.2026",
+        cat: "ai",
+        catLabel: "Yapay Zeka",
         title: "Bizi Sürekli Hatırlayan Yapay Zeka Nasıl Yapılır? (İkinci Beyin)",
         links: [
           {
-            label: "Avenox GitHub (İkinci Beyin & Açık Kaynak Sistemler)",
+            label: "Avenox GitHub (İkinci Beyin & Açık Kaynak)",
             sub: "github.com/avenoxai",
             url: "https://github.com/avenoxai",
             primary: true
@@ -373,33 +1007,145 @@
             label: "YouTube Videosunu İzle",
             sub: "youtu.be/uEkpwKSFFGs",
             url: "https://youtu.be/uEkpwKSFFGs",
-            primary: false
+            isVideo: true
           }
         ]
       }
     ];
 
     const root = document.getElementById("video-list");
-    VIDEOS.forEach((v) => {
-      const card = document.createElement("article");
-      card.className = "video-card";
-      card.innerHTML = `
-        <div class="video-head">
-          <span class="ep-tag">${v.tag}</span>
-          <span class="ep-date">${v.date}</span>
-        </div>
-        <h2 class="video-title">${v.title}</h2>
-        <div class="links-list">
-          ${v.links.map((l) => `
-            <a class="link-btn ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener">
-              <span>${l.label}<span class="link-sub">${l.sub}</span></span>
-              <span class="arrow">↗</span>
-            </a>
-          `).join("")}
-        </div>
-      `;
-      root.appendChild(card);
+    const countEl = document.getElementById("video-count");
+    const emptyEl = document.getElementById("empty-msg");
+    const searchInput = document.getElementById("search-input");
+    const filterBar = document.getElementById("filter-bar");
+    const toast = document.getElementById("toast");
+
+    let activeCat = "all";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    function renderVideos() {
+      const q = (searchInput.value || "").trim().toLocaleLowerCase("tr-TR");
+      root.innerHTML = "";
+      const filtered = VIDEOS.filter((v) => {
+        if (activeCat !== "all" && v.cat !== activeCat) return false;
+        if (!q) return true;
+        const cmds = (v.commands || []).map((c) => c.label + " " + c.code).join(" ");
+        const hay = [v.tag, v.title, v.catLabel, cmds, ...v.links.map((l) => l.label + " " + l.sub)]
+          .join(" ")
+          .toLocaleLowerCase("tr-TR");
+        return hay.includes(q);
+      });
+
+      countEl.textContent = filtered.length;
+      emptyEl.style.display = filtered.length ? "none" : "block";
+
+      const arrowSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+      const playSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+      filtered.forEach((v) => {
+        const card = document.createElement("article");
+        card.className = "video-card" + (v.featured ? " featured" : "");
+
+        const cmdsHtml = (v.commands || []).map((c) => `
+          <div class="cmd-box" title="${escapeHtml(c.label)}">
+            <code class="cmd-code">${escapeHtml(c.code)}</code>
+            <button class="copy-btn" type="button" data-copy="${escapeHtml(c.code)}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Kopyala</span>
+            </button>
+          </div>
+        `).join("");
+
+        const linksHtml = v.links.map((l) => `
+          <a class="link-btn ${l.primary ? "primary" : ""} ${l.isVideo ? "video-link" : ""}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
+            <span class="link-meta">
+              <span class="link-label">${escapeHtml(l.label)}</span>
+              <span class="link-sub">${escapeHtml(l.sub)}</span>
+            </span>
+            <span class="arrow-ico">${l.isVideo ? playSvg : arrowSvg}</span>
+          </a>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="badges">
+              <span class="ep-tag">${escapeHtml(v.tag)}</span>
+              <span class="cat-tag ${escapeHtml(v.cat)}">${escapeHtml(v.catLabel)}</span>
+            </div>
+            <span class="ep-date">${escapeHtml(v.date)}</span>
+          </div>
+          <h2 class="video-title">${escapeHtml(v.title)}</h2>
+          ${cmdsHtml}
+          <div class="links-list">${linksHtml}</div>
+        `;
+        root.appendChild(card);
+      });
+    }
+
+    root.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      const text = btn.dataset.copy;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Komut panoya kopyalandı"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Komut panoya kopyalandı");
+      }
     });
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      filterBar.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      renderVideos();
+    });
+
+    searchInput.addEventListener("input", renderVideos);
+
+    // Theme toggle with persistence
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const themeIcon = document.getElementById("theme-icon");
+
+    function applyTheme(t) {
+      htmlEl.setAttribute("data-theme", t);
+      localStorage.setItem("tg_links_theme", t);
+      if (t === "dark") {
+        themeLabel.textContent = "Açık Tema";
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>';
+      } else {
+        themeLabel.textContent = "Koyu Tema";
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+    const savedTheme = localStorage.getItem("tg_links_theme") || "dark";
+    applyTheme(savedTheme);
+    themeBtn.addEventListener("click", () => {
+      applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    renderVideos();
   </script>
 </body>
 </html>

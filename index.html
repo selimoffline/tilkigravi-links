@@ -1623,11 +1623,11 @@
       <!-- Stats Strip with NumberTicker -->
       <section class="stats-strip" aria-label="Kanal İstatistikleri">
         <div class="spot-card stat-tile blur-fade" style="--stagger:0;">
-          <span class="stat-num accent number-ticker" id="stat-videos" data-target="19" data-suffix="">19</span>
+          <span class="stat-num accent number-ticker" id="stat-videos" data-target="23" data-suffix="">23</span>
           <span class="stat-lbl">Video Kaynağı</span>
         </div>
         <div class="spot-card stat-tile blur-fade" style="--stagger:1;">
-          <span class="stat-num number-ticker" id="stat-tools" data-target="45" data-suffix="+">45+</span>
+          <span class="stat-num number-ticker" id="stat-tools" data-target="55" data-suffix="+">55+</span>
           <span class="stat-lbl">Ücretsiz Araç &amp; Link</span>
         </div>
         <div class="spot-card stat-tile blur-fade" style="--stagger:2;">
@@ -1651,11 +1651,11 @@
           </div>
           <select id="video-sort" class="tg-select" aria-label="Videoları sırala">
             <option value="newest">Sırala: En Yeni Eklenen</option>
-            <option value="episode_desc">Sırala: Bölüm #22 -> #01</option>
-            <option value="episode_asc">Sırala: İlk Videodan Sona (#01 -> #22)</option>
+            <option value="episode_desc">Sırala: Bölüm #26 -> #01</option>
+            <option value="episode_asc">Sırala: İlk Videodan Sona (#01 -> #26)</option>
             <option value="featured">Sırala: Öne Çıkanlar Önce</option>
           </select>
-          <div class="count-pill"><strong id="video-count">19</strong> video kaynağı</div>
+          <div class="count-pill"><strong id="video-count">23</strong> video kaynağı</div>
         </div>
         <div class="filter-row" id="filter-bar">
           <button class="pill-btn active" data-cat="all" type="button">Tümü</button>
@@ -1682,7 +1682,7 @@
 
       <div class="studio-nav" id="studio-nav" role="tablist" aria-label="PC Stüdyo Araçları">
         <button type="button" class="studio-btn is-active" data-tool="doctor">PC Doktoru (8 Belirti)</button>
-        <button type="button" class="studio-btn" data-tool="vault">Komut Kasası &amp; .bat (14)</button>
+        <button type="button" class="studio-btn" data-tool="vault">Komut Kasası &amp; .bat (21)</button>
         <button type="button" class="studio-btn" data-tool="winget">Winget Kurucu (24)</button>
         <button type="button" class="studio-btn" data-tool="checklist">Kontrol Listesi (10)</button>
         <button type="button" class="studio-btn" data-tool="hardware">Donanım &amp; Ekran Testi <span class="new-dot">YENİ</span></button>
@@ -1711,7 +1711,7 @@
         <div class="panel-title-row">
           <div class="panel-title">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            <span>Hazır Windows Komut Kasası (14 Resmi Komut)</span>
+            <span>Hazır Windows Komut Kasası (21 Resmi Komut)</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="cmd-select-safe" class="btn-secondary">Temel Bakım Seç</button>
@@ -1730,7 +1730,7 @@
           Güvenlik Notu: Komutları ve indirilen .bat dosyasını çalıştırmadan önce satır satır incelemeniz ve olası sistem değişikliklerine karşı Windows Sistem Geri Yükleme Noktası oluşturmanız önerilir; tüm uygulama sorumluluğu kullanıcıya aittir.
         </p>
         <div class="filter-row" id="cmd-cat-bar">
-          <button type="button" class="pill-btn active" data-ccat="all">Tümü (14)</button>
+          <button type="button" class="pill-btn active" data-ccat="all">Tümü (21)</button>
           <button type="button" class="pill-btn" data-ccat="bakim">Bakım &amp; Onarım</button>
           <button type="button" class="pill-btn" data-ccat="ag">Ağ &amp; Ping</button>
           <button type="button" class="pill-btn" data-ccat="perf">Performans</button>
@@ -2499,8 +2499,66 @@
          ================================================================ */
       const VIDEOS = [
         {
-          num: 22, isoDate: '2026-12-20', isNew: true, slug: 'doktor',
-          tag: 'VİDEO #22 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          num: 26, isoDate: '2026-12-20', isNew: true, slug: 'dns',
+          tag: 'VİDEO #26 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          title: '30 Saniyede DNS ve Ağ Sıfırlama (İnternet & Ping Kurtarma)',
+          commands: [
+            { label: 'CMD / Admin CMD (DNS Önbelleği Temizle)', code: 'ipconfig /flushdns' },
+            { label: 'Admin CMD (TCP/IP Ağ Yığınını Sıfırla)', code: 'netsh int ip reset' },
+            { label: 'Admin CMD (Winsock Soketlerini Onar)', code: 'netsh winsock reset' }
+          ],
+          links: [
+            { label: 'PC Stüdyo — Canlı DNS & Ağ Komut Merkezini Aç', sub: 'PC Stüdyo -> DNS & Ağ Merkezi', onTab: 'tools', onTool: 'network', primary: true },
+            { label: 'Cloudflare 1.1.1.1 — Hızlı & Gizli DNS (Resmi)', sub: 'one.one.one.one', url: 'https://one.one.one.one/', primary: false },
+            { label: 'NextDNS — Reklam & Takipçi Engelleyici Ücretsiz DNS', sub: 'nextdns.io', url: 'https://nextdns.io/', primary: false }
+          ]
+        },
+        {
+          num: 25, isoDate: '2026-12-20', isNew: true, slug: 'godmode',
+          tag: 'VİDEO #25 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          title: "Windows'un Gizli God Mode'u & 5 Resmi Win+R Kodu",
+          commands: [
+            { label: 'Masaüstü Klasör Adı (260+ Gizli Ayar)', code: 'GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}' },
+            { label: 'Win+R (RAM Bellek Arıza Taraması)', code: 'mdsched' },
+            { label: 'Win+R (Canlı Ağ & Kaynak İzleyicisi)', code: 'resmon' },
+            { label: 'Win+R (Tüm Geçmiş Çökme & Hata Günlüğü)', code: 'perfmon /rel' },
+            { label: 'Win+R (Gelişmiş Kullanıcı Hesapları)', code: 'netplwiz' },
+            { label: 'Win+R (Performans & Sanal Bellek)', code: 'sysdm.cpl' }
+          ],
+          links: [
+            { label: 'PC Stüdyo — Win+R Hızlı Komut Ansiklopedisini Aç', sub: 'PC Stüdyo -> Kısayollar & Win+R', onTab: 'tools', onTool: 'shortcuts', primary: true },
+            { label: 'PC Stüdyo — Windows Komut Kasası & .bat Üretici', sub: 'PC Stüdyo -> Komut Kasası', onTab: 'tools', onTool: 'vault', primary: false }
+          ]
+        },
+        {
+          num: 24, isoDate: '2026-12-20', isNew: true, slug: 'kasa-kilitleri',
+          tag: 'VİDEO #24 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          title: 'PC Aldıktan Sonra Açılmayan 5 Gizli Performans Kilidi (Hz, XMP, ReBAR)',
+          commands: [
+            { label: 'Win+R (Gelişmiş Ekran & GPU Ayarları)', code: 'ms-settings:display-advancedgraphics' },
+            { label: 'Win+R (Donanım & Ekran Doğrulama)', code: 'dxdiag' }
+          ],
+          links: [
+            { label: 'PC Stüdyo — Canlı Monitör Hz & Fare Polling Testini Aç', sub: 'PC Stüdyo -> Donanım Test Laboratuvarı', onTab: 'tools', onTool: 'hardware', primary: true },
+            { label: 'PC Stüdyo — PSU Güç & DPI/eDPI Hesaplayıcı', sub: 'PC Stüdyo -> Hesaplayıcılar', onTab: 'tools', onTool: 'calc', primary: false },
+            { label: 'AMD Smart Access Memory / ReBAR Resmi Sayfası', sub: 'amd.com/gaming/technologies/smart-technologies', url: 'https://www.amd.com/en/gaming/technologies/smart-technologies.html', primary: false }
+          ]
+        },
+        {
+          num: 23, isoDate: '2026-12-20', isNew: true, slug: 'win5-bolum2',
+          tag: 'VİDEO #23 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          title: "Windows 11'i Baştan Yaratan 5 Ücretsiz Açık Kaynak Araç (Bölüm 2)",
+          links: [
+            { label: '1. Windhawk — Görev Çubuğu & Explorer Modları', sub: 'windhawk.net (Açık Kaynak)', url: 'https://windhawk.net/', primary: true },
+            { label: '2. QuickLook — Boşluk Tuşuyla Anında Dosya Önizleme', sub: 'github.com/QL-Win/QuickLook', url: 'https://github.com/QL-Win/QuickLook', primary: false },
+            { label: '3. Lively Wallpaper — Oyunda Duraklayan Canlı Duvar Kağıdı', sub: 'rocksdanister.com/lively', url: 'https://www.rocksdanister.com/lively/', primary: false },
+            { label: '4. Mica For Everyone — Eski Pencerelere Cam Efekti', sub: 'github.com/MicaForEveryone/MicaForEveryone', url: 'https://github.com/MicaForEveryone/MicaForEveryone', primary: false },
+            { label: '5. ModernFlyouts — Modern Ses & Parlaklık Paneli', sub: 'modernflyouts-community.github.io', url: 'https://modernflyouts-community.github.io/', primary: false }
+          ]
+        },
+        {
+          num: 22, isoDate: '2026-12-20', isNew: false, slug: 'doktor',
+          tag: 'VİDEO #22', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
           title: 'Bilgisayar Doktoru 3 Komut (Formatsız Windows Onarımı)',
           commands: [
             { label: 'Admin CMD (Sistem İmajı Onar)', code: 'DISM /Online /Cleanup-Image /RestoreHealth' },
@@ -2513,8 +2571,8 @@
           ]
         },
         {
-          num: 21, isoDate: '2026-12-20', isNew: true, slug: 'ram',
-          tag: 'VİDEO #21 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          num: 21, isoDate: '2026-12-20', isNew: false, slug: 'ram',
+          tag: 'VİDEO #21', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
           title: 'Boşta RAM Yiyen Servisleri Durdur (Mem Reduct & ISLC)',
           commands: [{ label: 'Çalıştır / CMD (Görev Yöneticisi)', code: 'taskmgr' }],
           links: [
@@ -2524,8 +2582,8 @@
           ]
         },
         {
-          num: 20, isoDate: '2026-12-20', isNew: true, slug: 'format',
-          tag: 'VİDEO #20 · YENİ', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
+          num: 20, isoDate: '2026-12-20', isNew: false, slug: 'format',
+          tag: 'VİDEO #20', date: '20.12.2026', cat: 'win', catLabel: 'Windows & FPS', featured: true,
           title: 'Format Sonrası İlk 10 Dakika (15 Programı 10 Saniyede Kur)',
           commands: [{ label: 'Tek Komut Winget Örneği', code: 'winget install -e --id M2Team.NanaZip VideoLAN.VLC ShareX.ShareX' }],
           links: [
@@ -2535,8 +2593,8 @@
           ]
         },
         {
-          num: 19, isoDate: '2026-12-20', isNew: true, slug: 'yardimlasma',
-          tag: 'VİDEO #19 · YENİ', date: '20.12.2026', cat: 'web', catLabel: 'Web Araçları', featured: true,
+          num: 19, isoDate: '2026-12-20', isNew: false, slug: 'yardimlasma',
+          tag: 'VİDEO #19', date: '20.12.2026', cat: 'web', catLabel: 'Web Araçları', featured: true,
           title: 'TilkiGravi V3 Komuta Merkezi & 7/24 Yardımlaşma / Proje Paylaşımı',
           links: [
             { label: 'Topluluk & Ücretsiz Proje Paylaşımı Sekmesini Aç', sub: 'PC Sorunu Sor veya Kendi GitHub Reponu Paylaş', onTab: 'community', primary: true },
@@ -2696,9 +2754,16 @@
       ];
 
       /* ================================================================
-         14 WINDOWS COMMANDS + 24 WINGET APPS + 10 CHECKLIST + 8 DOCTOR
+         21 WINDOWS COMMANDS + 24 WINGET APPS + 10 CHECKLIST + 8 DOCTOR
          ================================================================ */
       const WIN_COMMANDS = [
+        { id: 'godmode', cat: 'perf', title: 'Windows God Mode Klasör Kodu (260+ Ayar)', shell: 'Masaüstü Klasör Adı', safeBat: false, code: 'GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}', desc: 'Masaüstünde yeni klasör açıp adını bu koda çevirdiğinde 260+ sistem ayarı tek altın panelde toplanır.' },
+        { id: 'mdsched', cat: 'bakim', title: 'RAM Bellek Arıza Taraması (MDSched)', shell: 'Win+R / Admin CMD', safeBat: false, code: 'mdsched', desc: 'Windows Bellek Tanılama aracını açarak yeniden başlatmada donanımsal RAM hatası taraması başlatır.' },
+        { id: 'resmon', cat: 'perf', title: 'Kaynak İzleyicisi (Gizli İnternet & Disk Avcısı)', shell: 'Win+R / CMD', safeBat: false, code: 'resmon', desc: 'Arka planda gizlice internet, disk ve CPU kullanan tüm işlemleri gerçek zamanlı gösterir.' },
+        { id: 'perfmon-rel', cat: 'bakim', title: 'Güvenilirlik İzleyicisi (Geçmiş Hata Raporu)', shell: 'Win+R / CMD', safeBat: false, code: 'perfmon /rel', desc: 'Bilgisayarındaki tüm geçmiş uygulama çökmelerini, sürücü hatalarını ve mavi ekranları tarih sırasıyla listeler.' },
+        { id: 'netplwiz', cat: 'bakim', title: 'Gelişmiş Kullanıcı Hesapları (Netplwiz)', shell: 'Win+R / CMD', safeBat: false, code: 'netplwiz', desc: 'Kullanıcı yetkilerini, hesap türlerini ve oturum açma ayarlarını gelişmiş panelde yönetir.' },
+        { id: 'sysdm', cat: 'perf', title: 'Performans & Sanal Bellek Ayarı (Sysdm)', shell: 'Win+R / CMD', safeBat: false, code: 'sysdm.cpl', desc: 'Görsel efektleri sadeleştirme ve sanal bellek (pagefile) boyutunu ayarlama penceresini doğrudan açar.' },
+        { id: 'netip', cat: 'ag', title: 'TCP/IP Ağ Yığınını Sıfırla (Netsh Reset)', shell: 'Admin CMD', safeBat: false, code: 'netsh int ip reset', desc: 'Bozulmuş IP yapılandırmasını ve takılan ağ bağdaştırıcısını temizleyerek bağlantıyı tazeler.' },
         { id: 'winget-up', cat: 'bakim', title: 'Tüm Programları Tek Seferde Güncelle', shell: 'CMD / PS', safeBat: true, code: 'winget upgrade --all', desc: 'Bilgisayarındaki güncel olmayan tüm uygulamaları resmi kaynaktan tek komutta günceller.' },
         { id: 'sfc', cat: 'bakim', title: 'Bozuk Sistem Dosyalarını Onar (SFC)', shell: 'Admin CMD', safeBat: true, code: 'sfc /scannow', desc: 'Eksik veya bozulmuş Windows sistem dosyalarını tarayıp otomatik düzeltir.' },
         { id: 'dism', cat: 'bakim', title: 'Windows Sistem İmajını Kurtar (DISM)', shell: 'Admin CMD', safeBat: true, code: 'DISM /Online /Cleanup-Image /RestoreHealth', desc: 'SFC öncesi veya sonrası Windows çekirdek imajını Microsoft sunucularıyla onarır.' },
@@ -4233,7 +4298,7 @@
 
       const STUDIO_TOOLS_META = [
         { id: 'doctor', title: 'PC Doktoru (8 Belirti)', sub: 'Belirti seç, anında komut ve video reçetesi al' },
-        { id: 'vault', title: 'Komut Kasası & .bat Üretici', sub: '14 resmi Windows bakım/ağ komutu' },
+        { id: 'vault', title: 'Komut Kasası & .bat Üretici', sub: '21 resmi Windows bakım/ağ ve Win+R komutu' },
         { id: 'winget', title: 'Winget Format Sonrası Kurucu', sub: '24 programdan tek komut üret' },
         { id: 'checklist', title: '10 Adımlı PC Hızlandırma Listesi', sub: 'İlerleme takip ve raporlama' },
         { id: 'hardware', title: 'Canlı Monitör Hz, Ölü Piksel, Fare & Klavye Testi', sub: 'Tarayıcı içi donanım test laboratuvarı' },
@@ -4244,7 +4309,7 @@
       ];
 
       const PALETTE_INDEX = [
-        { type: 'Sekme', title: 'Videolar', sub: '19 video kaynağı ve hızlı başlangıç', action: () => switchTab('videos') },
+        { type: 'Sekme', title: 'Videolar', sub: '23 video kaynağı ve hızlı başlangıç', action: () => switchTab('videos') },
         { type: 'Sekme', title: 'PC Stüdyo', sub: '9 modüler PC aracı ve donanım testi', action: () => switchTab('tools') },
         { type: 'Sekme', title: 'AI & Repolar', sub: '16 GitHub reposu, 14 AI Skill, Prompt Üretici', action: () => switchTab('repos') },
         { type: 'Sekme', title: 'Topluluk & Yol Haritası', sub: 'Destek, proje paylaşımı ve 13 bölüm oylaması', action: () => switchTab('community') },
